@@ -16,6 +16,7 @@
   <meta property="og:image:alt" content="スロー再生（試験版）。丸が判定線に近づく 5 コマと、0.25 倍速の表示">
   <meta property="og:locale" content="ja_JP">
   <meta name="twitter:card" content="summary_large_image">
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="bb2c9b94-7904-4d40-8fd8-54e8d278999f"></script>
   <style>
     :root {
       color-scheme: light dark;
@@ -193,7 +194,7 @@
     <header>
       <h1>スロー再生（試験版）の入れ方と使い方</h1>
       <p>音ゲーなどのプレー動画を、ゆっくり・1 コマずつ見返せる Android アプリ（試験版）です。</p>
-      <a class="download" href="https://github.com/bunpe123/slow-player-guide/releases/latest/download/slow-player.apk">アプリをダウンロード</a>
+      <a class="download" href="https://github.com/bunpe123/slow-player-guide/releases/latest/download/slow-player.apk" data-umami-event="ダウンロード">アプリをダウンロード</a>
     </header>
 
     <nav aria-labelledby="contents-title">
@@ -231,7 +232,7 @@
       <ol>
         <li>
           下のボタンからアプリのファイル（APK、約 24MB）をダウンロードします。<br>
-          <a class="download" href="https://github.com/bunpe123/slow-player-guide/releases/latest/download/slow-player.apk">アプリをダウンロード</a>
+          <a class="download" href="https://github.com/bunpe123/slow-player-guide/releases/latest/download/slow-player.apk" data-umami-event="ダウンロード">アプリをダウンロード</a>
           <p>アプリのファイルは人に回さず、このページの URL を教えてください（いつも新しい版が入り、偽物が混ざるのを防げます）。</p>
         </li>
         <li>
@@ -309,6 +310,7 @@
     <section id="logs">
       <h2>5. 困ったことが起きたら（ログ）</h2>
       <p>アプリの中の記録（ログ）は、<strong>自動で開発者に届きます</strong>（動画を閉じたとき・別の動画を選んだとき・アプリを閉じたときに送られます。最初に開いたときに説明が出ます）。動画そのもの・動画のファイル名・保存場所は送られません。</p>
+      <p>このページは、何人が見に来たか・どこから来たか・ダウンロードが押された回数を数えるために Umami を使っています。Cookie は使わず、名前やメールアドレスなど個人が分かる情報は集めません。アプリのログとは別です。</p>
       <ul>
         <li>
           不具合が起きて、すぐ送りたいとき: 映像をタップしてボタンを出し、一番下の「デバッグ」→「ログを送る」。動画を選ぶ前の画面にもあります。
@@ -349,5 +351,36 @@
       <p>スマホの設定 → アプリ → スロー再生 →「アンインストール」。作業用ファイルも一緒に消えます。</p>
     </section>
   </main>
+  <script>
+    (() => {
+      const storageKey = 'slow-player-guide-first-visit';
+      let storage;
+      try {
+        storage = window.localStorage;
+        if (storage.getItem(storageKey) === '1') return;
+        const probeKey = `${storageKey}-probe`;
+        storage.setItem(probeKey, '1');
+        storage.removeItem(probeKey);
+      } catch {
+        return;
+      }
+
+      let attempts = 0;
+      const sendFirstVisit = () => {
+        if (window.umami && typeof window.umami.track === 'function') {
+          try {
+            window.umami.track('初回');
+            storage.setItem(storageKey, '1');
+          } catch {
+            // Keep tracking failures from interrupting the page.
+          }
+          return;
+        }
+        attempts += 1;
+        if (attempts < 50) window.setTimeout(sendFirstVisit, 100);
+      };
+      sendFirstVisit();
+    })();
+  </script>
 </body>
 </html>
