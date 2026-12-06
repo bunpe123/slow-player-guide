@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>てもプレ プライバシーポリシー</title>
+<style>
+:root{--bg:#fff;--fg:#1d2233;--muted:#5d6478;--line:#d9dceb;--accent:#1d6fd1}
+@media (prefers-color-scheme:dark){:root{--bg:#12141c;--fg:#e6e8f2;--muted:#9aa1b8;--line:#2e3345;--accent:#7fb2ff}}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.8 "Hiragino Sans","Yu Gothic",system-ui,sans-serif;padding:0 16px 48px}
+main{max-width:720px;margin:0 auto}
+h1{font-size:1.4rem;margin:24px 0 4px}h2{font-size:1.1rem;margin:28px 0 6px;padding-top:6px;border-top:2px solid var(--accent)}
+.meta{color:var(--muted);font-size:.85rem}
+table{border-collapse:collapse;width:100%;font-size:.9rem}th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:700}
+a{color:var(--accent)}
+</style>
+</head>
+<body>
+<main>
+<h1>てもプレ プライバシーポリシー</h1>
+<p class="meta">制定 2026年12月6日　／　対象: Android アプリ「てもプレ」（パッケージ名 com.temople.app）　／　提供: ぶんぺ〜（Google Play に表示されるデベロッパー名）</p>
+
+<p>てもプレ（以下「本アプリ」）は、端末の中の動画をスロー再生・コマ送りで見るためのアプリです。個人の開発者が作っています。このページでは、本アプリが扱う情報と、その使い方を説明します。</p>
+
+<h2>1. 動画について</h2>
+<p>本アプリは、動画を見るために端末の動画を読み取ります（Android の「写真と動画」の権限）。<strong>動画そのもの・動画のファイル名・保存場所は、端末の外へ送りません。</strong>再生の位置や区間の記録も端末の中だけに保存します。</p>
+<p>録画モードでは、撮影のためにカメラとマイクを使います（使うときに許可を求めます）。撮った動画は端末に保存し、端末の外へは送りません。</p>
+
+<h2>2. 開発者に送る情報</h2>
+<p>不具合を直すため、次の情報を Google の Firebase（Firestore・Crashlytics・匿名認証）を通して開発者に送ります。</p>
+<table>
+<tr><th>情報</th><th>中身</th><th>送るとき</th></tr>
+<tr><td>診断ログ</td><td>アプリの動作の記録（操作の種類と時刻、再生の速さ、動画の形式・長さ・解像度などの性質、エラー）、機種名、OS の版、アプリの版、言語、アプリごとの番号（診断番号・installId）、任意で入れたニックネーム</td><td>初期設定では自動（Wi-Fi など従量制でない回線のときだけ）。手動でも送れます</td></tr>
+<tr><td>クラッシュの報告</td><td>アプリが止まったときの状況（プログラムの場所、機種、OS の版、アプリの版）</td><td>初期設定では自動</td></tr>
+<tr><td>感想・問い合わせ</td><td>入力した本文、機種、OS、アプリの版、言語、installId（診断ログは選んだときだけ）</td><td>アプリの「感想を送る」から送ったときだけ</td></tr>
+</table>
+<p>名前・メールアドレス・電話番号・位置情報・連絡先・広告 ID は集めません。広告は表示しません。</p>
+
+<h2>3. 使い方と共有</h2>
+<p>集めた情報は、本アプリの不具合の調査、品質の改善、問い合わせへの対応だけに使います。売ったり、広告に使ったり、第三者に渡したりしません。</p>
+<p>送信と保存には Google LLC の Firebase（Cloud Firestore・Firebase Crashlytics・Firebase Authentication）を使います。情報は米国などにある Google のサーバーで処理・保管されることがあります（<a href="https://policies.google.com/privacy">Google のプライバシー ポリシー</a>、<a href="https://firebase.google.com/support/privacy">Firebase のプライバシーとセキュリティ</a>）。</p>
+<p>通信は暗号化（HTTPS/TLS）し、Firebase 上のデータは開発者だけが読めるようにアクセスを制限しています。</p>
+
+<h2>4. 保存と削除</h2>
+<p>診断ログは Firebase を通り、開発者の手元のコンピュータに取り出して保管します。不具合の調査と改善に要る間保管し、要らなくなったものは削除します。クラッシュの報告は Firebase の仕様に従い、一定の期間が過ぎると自動で削除されます。</p>
+<p>送った情報の開示や削除を希望するときは、「設定」→「その他」→「デバッグ」にある診断番号を添えて下の連絡先へ連絡してください。確認のうえ、Firebase 上のログと手元の控えを削除します。</p>
+
+<h2>5. 送らないようにするには</h2>
+<p>「設定」→「その他」→「デバッグ」の「ログを自動で送る」をオフにすると、診断ログとクラッシュの報告の自動送信が止まります（送信の途中だった分は届くことがあります）。オフにしても、すでに送った情報は自動では消えません。消したいときは 4 の方法で依頼してください。本アプリを削除すると、端末の中の記録も消えます。</p>
+
+<h2>6. 子どもについて</h2>
+<p>本アプリは子ども向けに作ったものではありません。</p>
+
+<h2>7. 変更</h2>
+<p>このポリシーを変えるときは、このページで知らせ、上に改定日を書き足します。</p>
+
+<h2>8. 連絡先</h2>
+<p>プライバシーに関する問い合わせ・開示や削除の依頼は、次のどちらかで受け付けます（削除の希望は診断番号を添えて）。</p>
+<ul><li><a href="https://forms.gle/edRDqEkmLwH3Y5Ei9">問い合わせフォーム</a>（Google フォーム。メールアドレスは集めません）</li><li>本アプリの「設定」→「その他」→「感想を送る」</li></ul>
+</main>
+</body>
+</html>
