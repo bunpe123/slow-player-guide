@@ -87,7 +87,7 @@
       outline-offset: 3px;
     }
 
-    .download {
+    .button {
       display: inline-block;
       max-inline-size: 100%;
       margin-block-start: 0.85rem;
@@ -100,7 +100,7 @@
       text-decoration: none;
     }
 
-    .download:hover { background: var(--button-hover); }
+    .button:hover { background: var(--button-hover); }
 
     nav, section {
       border: 1px solid var(--line);
@@ -194,7 +194,7 @@
     <header>
       <h1>スロー再生（試験版）の入れ方と使い方</h1>
       <p>自分の動画を、ゆっくり・1 コマずつ見返せる Android アプリ（試験版）です。</p>
-      <a class="download" href="https://github.com/bunpe123/slow-player-guide/releases/latest/download/slow-player.apk" data-umami-event="ダウンロード">アプリをダウンロード</a>
+      <a class="button" href="#install">入れ方へ</a>
     </header>
 
     <nav aria-labelledby="contents-title">
@@ -221,6 +221,19 @@
 
     <section id="install">
       <h2>1. 入れる</h2>
+      <ol>
+        <li>
+          Google グループ「てもプレ テスター」に参加します。スマホの Play ストアで使っている Google アカウントで参加してください。メールの受け取りは「なし」で大丈夫です。<br>
+          <a class="button" href="https://groups.google.com/g/temople-testers" data-umami-event="グループ参加">① グループに参加</a>
+        </li>
+        <li>
+          グループに参加したら、下のボタンを開いて「テスターになる」を押します。<br>
+          <a class="button" href="https://play.google.com/apps/testing/com.temople.app" data-umami-event="テスト参加">② テストに参加</a>
+          <p>テスターになったら、<a href="https://play.google.com/store/apps/details?id=com.temople.app">Play ストアの「てもプレ」のページ</a>を開き、「インストール」を押します。</p>
+        </li>
+      </ol>
+      <p class="note">以前にアプリのファイル（APK）から入れた方は、旧版と Play ストアのテスト版が別のアプリとして並びます。古い方は消しても大丈夫です。設定と最近再生は引き継がれません。</p>
+      <p>分からなければ、このページを教えてくれた人に聞いてください。</p>
       <figure>
         <div class="figure-frame figure-frame-video">
           <video controls playsinline preload="none" poster="media/slow-player-intro.jpg" width="1080" height="2050">
@@ -229,24 +242,6 @@
         </div>
         <figcaption>どんなアプリか（30 秒・音が出ます）</figcaption>
       </figure>
-      <ol>
-        <li>
-          下のボタンからアプリのファイル（APK、約 24MB）をダウンロードします。<br>
-          <a class="download" href="https://github.com/bunpe123/slow-player-guide/releases/latest/download/slow-player.apk" data-umami-event="ダウンロード">アプリをダウンロード</a>
-          <p>アプリのファイルは人に回さず、このページの URL を教えてください（いつも新しい版が入り、偽物が混ざるのを防げます）。</p>
-        </li>
-        <li>
-          ダウンロードが終わったら、通知か「ファイル」アプリの「ダウンロード」から <code>slow-player.apk</code> を開きます。
-          <figure>
-            <div class="figure-frame"><img src="images/install-file.png" alt="" width="1080" height="2424" onerror="this.hidden = true"></div>
-            <figcaption>ダウンロードにある APK</figcaption>
-          </figure>
-        </li>
-        <li>「この提供元のアプリを許可」などの画面が出たら、オンにして戻ります（ブラウザやファイルアプリに、アプリを入れる許可を出す画面です）。</li>
-        <li>「インストール」を押します。</li>
-        <li>「Play プロテクト」の警告が出ることがあります。ストアを通していないアプリに出るものです。「詳細」→「インストールする」で進めます。</li>
-      </ol>
-      <p>画面の文言や見た目は、スマホのメーカー（Pixel・Galaxy・AQUOS など）で少し違います。分からなければ、このページを教えてくれた人に聞いてください。</p>
     </section>
 
     <section id="use">
@@ -310,7 +305,7 @@
     <section id="logs">
       <h2>5. 困ったことが起きたら（ログ）</h2>
       <p>アプリの中の記録（ログ）は、<strong>自動で開発者に届きます</strong>（動画を閉じたとき・別の動画を選んだとき・アプリを閉じたときに送られます。最初に開いたときに説明が出ます）。動画そのもの・動画のファイル名・保存場所は送られません。</p>
-      <p>このページは、何人が見に来たか・どこから来たか・ダウンロードが押された回数を数えるために Umami を使っています。Cookie は使わず、名前やメールアドレスなど個人が分かる情報は集めません。アプリのログとは別です。</p>
+      <p>このページは、何人が見に来たか、どこから来たか、グループ参加とテスト参加のボタンがそれぞれ何回押されたかを調べるために Umami を使っています。Cookie は使わず、名前やメールアドレスなど個人が分かる情報は集めません。アプリのログとは別です。</p>
       <ul>
         <li>
           不具合が起きて、すぐ送りたいとき: 映像をタップしてボタンを出し、一番下の「デバッグ」→「ログを送る」。動画を選ぶ前の画面にもあります。
@@ -337,10 +332,8 @@
 
     <section id="update">
       <h2>7. 新しい版にするとき</h2>
+      <p>Play ストアで自動で更新されます。</p>
       <ul>
-        <li>今の版: 2026-11-24（v20261124）</li>
-        <li>このページの「アプリをダウンロード」から同じ手順で入れます。上書きされ、設定は残ります。</li>
-        <li>アプリのファイルの SHA-256（ダウンロードしたファイルが本物か確かめたい人向け。分からなければ気にしなくて大丈夫です）: <code>2a52f172102dcac1fef4ba6e9a58156068c17c734c0544294a919cc179dfec12</code></li>
         <li>2026-11-24 の版で変わったこと: 止めてすぐ再生を押したときに、まれに再生のしくみが切り替わっていた不具合を直しました。再生を始めたときや、速さを 1 倍から 0.5 倍に変えたとき、止めた音から再開したときの音の途切れも減らしています。アプリの最初の画面とデバッグに「ライセンス」を足し、使っている部品のライセンスを見られるようにしました。</li>
         <li>2026-11-23 の版で変わったこと: 再生のしくみを自作のものに替えました。再生中にスワイプして指を離したあと、前より早く再生に戻ります。A-B ループのつなぎ目や、速さを変えたときの切り替えもなめらかになりました。HDR で撮った動画や 240fps の動画は、今までどおりのしくみで再生します。</li>
       </ul>
@@ -348,7 +341,7 @@
 
     <section id="uninstall">
       <h2>8. 消すとき</h2>
-      <p>スマホの設定 → アプリ → スロー再生 →「アンインストール」。作業用ファイルも一緒に消えます。</p>
+      <p>Play ストアで「てもプレ」のページを開き、「アンインストール」を押します。作業用ファイルも一緒に消えます。</p>
     </section>
   </main>
   <script>
