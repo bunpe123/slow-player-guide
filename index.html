@@ -355,8 +355,9 @@
       const label = sound.textContent;
       video.controls = false;
       play.hidden = false;
+      let keyboard = false;
       play.addEventListener('click', async event => {
-        const keyboard = event.detail === 0;
+        keyboard = event.detail === 0;
         play.disabled = true;
         sound.textContent = '読み込み中…';
         try {
@@ -368,10 +369,14 @@
           if (keyboard) play.focus({ preventScroll: true });
         }
       });
+      // iPhone は操作部品を出している間、動画全体を暗く覆う。再生中は出さず、動画を押したときと終わったときに出す。
+      const showControls = () => { video.controls = true; };
       video.addEventListener('playing', () => {
         play.hidden = true;
-        video.controls = true;
         sound.textContent = label;
+        if (keyboard) showControls();
+        video.addEventListener('click', showControls, { once: true });
+        video.addEventListener('ended', showControls, { once: true });
       }, { once: true });
 
       const narrow = matchMedia('(max-width: 767px)');
