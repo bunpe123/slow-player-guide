@@ -58,7 +58,7 @@
     .jump { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; max-width: 440px; margin: 16px auto 0; }
     .jump a { font-size: clamp(.8125rem, 3.6vw, .95rem); padding: 8px 2px; gap: 4px; border-radius: 50px; }
     .screen { position: relative; margin-inline: auto; max-width: 100%; }
-    video { width: 100%; height: auto; aspect-ratio: 1080 / 2050; background: #07080b; object-fit: contain; }
+    video { width: 100%; height: auto; aspect-ratio: 1080 / 1920; background: #07080b; object-fit: contain; }
     /* ポスターの文字が始まる高さ（約 52%）より上に再生マークを置く。 */
     .play { position: absolute; inset: 0; width: 100%; padding-bottom: 50%; border-radius: 18px; --focus: #38bdf8; }
     .play svg { width: 64px; height: 64px; padding: 19px; border-radius: 50%; color: var(--blue); background: white; box-shadow: 0 0 0 5px #151b2459; }
@@ -262,13 +262,13 @@
         </header>
         <figure aria-labelledby="demo">
           <h2 id="demo">30 秒でわかる「てもプレ」</h2>
-          <p class="sound" role="status">30 秒・音が出ます</p>
+          <p class="sound" role="status">32 秒・音が出ます</p>
           <noscript><p>動画の再生ボタンを押してください。</p></noscript>
           <div class="screen">
-            <video controls playsinline preload="none" poster="media/slow-player-intro.jpg" width="1080" height="2050" aria-label="てもプレの紹介動画">
-              <source src="media/slow-player-intro.mp4" type="video/mp4">
+            <video controls playsinline preload="none" poster="media/temople-intro.jpg" width="1080" height="1920" aria-label="てもプレの紹介動画">
+              <source src="media/temople-intro.mp4" type="video/mp4">
             </video>
-            <button type="button" class="play" hidden aria-label="紹介動画を再生（30 秒・音が出ます）" data-umami-event="紹介動画再生">
+            <button type="button" class="play" hidden aria-label="紹介動画を再生（32 秒・音が出ます）" data-umami-event="紹介動画再生">
               <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 2.5Q4 .5 6 1.6L22 11q1.6 1 0 2L6 22.4Q4 23.5 4 21.5Z"/></svg>
             </button>
           </div>
