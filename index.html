@@ -4,346 +4,436 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <title>スロー再生（試験版）</title>
-  <meta name="description" content="自分の動画を、ゆっくり・1 コマずつ見返せる Android アプリ（試験版）の入れ方と使い方。">
+  <title>てもプレ（テスト版）｜自分の動画をゆっくり・1 コマずつ見返すアプリ</title>
+  <meta name="description" content="音ゲーやゴルフ、スポーツのフォーム動画をゆっくり・1 コマずつ見返せるアプリ「てもプレ」（テスト版）。30 秒の紹介動画と、iPhone・Android の入れ方をまとめています。">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="スロー再生（試験版）">
-  <meta property="og:description" content="自分の動画を、ゆっくり・1 コマずつ見返せる Android アプリ（試験版）。入れ方と使い方。">
+  <meta property="og:title" content="てもプレ（テスト版）｜自分の動画をゆっくり・1 コマずつ見返すアプリ">
+  <meta property="og:description" content="音ゲーやゴルフ、スポーツのフォーム動画をゆっくり・1 コマずつ見返せるアプリ「てもプレ」（テスト版）。30 秒の紹介動画と、iPhone・Android の入れ方をまとめています。">
   <meta property="og:url" content="https://bunpe123.github.io/slow-player-guide/">
-  <meta property="og:image" content="https://bunpe123.github.io/slow-player-guide/images/ogp.png">
+  <meta property="og:image" content="https://bunpe123.github.io/slow-player-guide/images/ogp-temople.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="スロー再生（試験版）。丸が判定線に近づく 5 コマと、0.25 倍速の表示">
+  <meta property="og:image:alt" content="てもプレ（テスト版）。自分の動画を、ゆっくり・1 コマずつ見返す。iPhone・Android 対応">
   <meta property="og:locale" content="ja_JP">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://bunpe123.github.io/slow-player-guide/images/ogp-temople.png">
+  <link rel="apple-touch-icon" href="images/icon-192.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="images/icon-192.png">
   <script defer src="https://cloud.umami.is/script.js" data-website-id="bb2c9b94-7904-4d40-8fd8-54e8d278999f"></script>
   <style>
-    :root {
-      color-scheme: light dark;
-      --background: #f4f6f4;
-      --surface: #fff;
-      --text: #202a27;
-      --muted: #4e6059;
-      --line: #ccd7d1;
-      --accent: #165b48;
-      --button: #165b48;
-      --button-hover: #104838;
-      --button-text: #fff;
-      --inset: #eaf1ed;
-    }
-
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --background: #141b18;
-        --surface: #1d2723;
-        --text: #eef4f0;
-        --muted: #bdcec5;
-        --line: #4b6156;
-        --accent: #a2e4c9;
-        --button: #a2e4c9;
-        --button-hover: #bdf2dd;
-        --button-text: #14251d;
-        --inset: #283730;
-      }
-    }
-
     *, *::before, *::after { box-sizing: border-box; }
-
+    [hidden] { display: none !important; }
     body {
       margin: 0;
-      background: var(--background);
-      color: var(--text);
-      font: 1rem/1.75 system-ui, sans-serif;
+      font: 1rem/1.75 "Hiragino Sans", "Hiragino Kaku Gothic ProN", "BIZ UDPGothic", "Noto Sans JP", system-ui, sans-serif;
       overflow-wrap: anywhere;
+      -webkit-text-size-adjust: 100%;
+    }
+    h1, h2, h3, h4, p, figure, ol, ul { margin: 0; }
+    h1, h2, h3, h4 { line-height: 1.45; font-feature-settings: "palt"; }
+    h1 { letter-spacing: -.025em; }
+    h1 em { font-style: normal; }
+    .lead br { display: none; }
+    @media (min-width: 768px) { .lead br { display: inline; } }
+    h2 { font-size: 1.55rem; }
+    h3 { font-size: 1.45rem; }
+    h4 { font-size: 1.04rem; }
+    ol, ul { padding: 0; list-style: none; }
+    a, button, summary { color: inherit; cursor: pointer; text-underline-offset: .22em; touch-action: manipulation; }
+    .jump a, .action, button, footer a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      gap: 8px;
+    }
+    button { border: 0; padding: 0; font: inherit; background: none; }
+    :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+    .jump a, .action, button { font-weight: 700; text-decoration: none; line-height: 1.5; }
+    img, svg, video { display: block; }
+    svg { flex-shrink: 0; }
+    .brand { display: flex; align-items: center; letter-spacing: -.04em; font-weight: 800; }
+    .brand img { border-radius: 23%; }
+    .number { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; }
+    .jump { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; max-width: 440px; margin: 16px auto 0; }
+    .jump a { font-size: clamp(.8125rem, 3.6vw, .95rem); padding: 8px 2px; gap: 4px; border-radius: 50px; }
+    .screen { position: relative; margin-inline: auto; max-width: 100%; }
+    video { width: 100%; height: auto; aspect-ratio: 1080 / 2050; background: #07080b; object-fit: contain; }
+    /* ポスターの文字が始まる高さ（約 52%）より上に再生マークを置く。 */
+    .play { position: absolute; inset: 0; width: 100%; padding-bottom: 50%; border-radius: 18px; --focus: #38bdf8; }
+    .play svg { width: 64px; height: 64px; padding: 19px; border-radius: 50%; color: var(--blue); background: white; box-shadow: 0 0 0 5px #151b2459; }
+    .play:disabled { cursor: progress; }
+    .play:disabled svg { display: none; }
+    .play:disabled::before { content: "…"; border-radius: 50%; width: 64px; line-height: 64px; font-size: 32px; background: white; color: var(--blue); }
+    .sound { width: fit-content; margin: 6px auto 12px; padding: 3px 11px; border-radius: 30px; font-size: .8125rem; color: var(--soft); background: var(--wash); }
+    noscript p { margin-bottom: 10px; font-size: .8125rem; text-align: center; }
+    figcaption { font-size: .8125rem; line-height: 1.7; }
+    figcaption span { display: block; margin-top: 4px; }
+    #install, .platform { scroll-margin-top: 12px; }
+    .steps p { margin-top: 10px; font-size: .9375rem; color: var(--soft); }
+    .action { width: 100%; padding: 11px 10px; margin-top: 14px; font-size: .9375rem; text-align: center; }
+    .action small { display: inline-block; font-size: .85em; }
+    .action span { text-wrap: balance; }
+    .apk { font-size: .875rem; }
+    .apk p { margin-top: 6px; }
+    footer { font-size: .875rem; }
+    footer small { display: block; font-size: .8125rem; }
+    @media (max-width: 359px) {
+      .jump svg { display: none; }
+      .action { padding-inline: 6px; font-size: .875rem; gap: 4px; }
+    }
+    .tabs { display: none; }
+    @media (max-width: 767px) {
+      .enhanced .tabs {
+        display: grid;
+        position: relative;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: 8px;
+        margin: 22px 0 14px;
+      }
+      .tabs::before { content: ""; position: absolute; }
+      .tabs.android::before { transform: translateX(calc(100% + 8px)); }
+      .tabs button { position: relative; font-size: clamp(.8125rem, 3.6vw, .95rem); }
+      .enhanced .platform { scroll-margin-top: 86px; }
+      #install:not(.enhanced) .platform + .platform { margin-top: 16px; }
+    }
+    @media (min-width: 768px) {
+      .platforms { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+    }
+    :root {
+      color-scheme: light; --focus: #036ca5; --sky: #e6f4ff; --ground: #f4f7fb;
+      --paper: #fff; --ink: #151b24; --soft: #3b4a5e; --muted: #55657a; --line: #d4e0ec;
+      --wash: #ebf3fa; --blue: #036ca5; --fill: #0b72a8; --hover: #085b87; --on-fill: #fff;
+      --note: #fff4e0; --brown: #693800; --fold: #efcc92; --edge: #d98a1c;
+      --android: #0b7550; --mint: #e7f7f0; --switch: #dceaf4; --outline: #72859b;
+      --cloud: #fff; --far: #cde9fb; --ridge: #b9ddf3; --near: #a6d5e1;
+      --grass: #a2dabc; --light: #d6edb7; --green: #b5dfc5; --pole: #325b65; --flight: #5599bc;
+    }
+    body { background: var(--ground); color: var(--ink); }
+    main { background: linear-gradient(var(--sky), var(--ground)) top / 100% 790px no-repeat; }
+    header { position: relative; padding: 18px 16px 14px; text-align: center; }
+    .brand { justify-content: center; text-align: left; font-size: 1.52rem; line-height: 1.32; gap: 13px; }
+    .brand span { display: block; margin-top: 3px; font-size: .7rem; color: var(--blue); letter-spacing: .02em; border-radius: 30px; background: var(--paper); padding: 3px 10px; }
+    h1 { font-size: clamp(1.18rem, 5.8vw, 2.45rem); margin: 14px 0 10px; line-height: 1.46; }
+    em { color: var(--blue); background: linear-gradient(transparent 82%, var(--far) 82%); }
+    .lead { margin: auto; max-width: 36em; font-size: .9rem; color: var(--soft); text-wrap: balance; }
+    .sky { position: relative; isolation: isolate; }
+    .land { position: absolute; bottom: 0; z-index: -1; width: 100%; height: 260px; pointer-events: none; }
+    .flight { display: none; }
+    figure, .platform { background: var(--paper); border: 1px solid var(--line); border-radius: 20px; box-shadow: 0 2px 8px #151b240d; }
+    figure { padding: 16px; width: min(calc(100% - 28px), 294px); margin: auto; }
+    figure h2 { font-size: 1rem; text-align: center; }
+    .screen { width: min(56vw, 172px); border: 6px solid #151b24; border-radius: 24px; background: #151b24; }
+    video { border-radius: 18px; }
+    figcaption { margin-top: 12px; color: var(--soft); }
+    figcaption span { font-size: .765625rem; color: var(--muted); }
+    .jump a, .action { background: var(--fill); color: var(--on-fill); }
+    .jump a[href="#android"] { --fill: var(--android); --hover: #075d40; }
+    .action { border-radius: 14px; min-height: 52px; }
+    #install, footer { width: min(1060px, calc(100% - 24px)); margin: auto; }
+    #install { padding: 28px 0 36px; }
+    #install h2 { text-align: center; }
+    .intro { font-size: .9375rem; margin: 12px auto 0; max-width: 36em; color: var(--soft); }
+    .tabs { background: var(--switch); border-radius: 50px; border: 1px solid var(--outline); padding: 4px; }
+    .tabs::before { top: 4px; bottom: 4px; left: 4px; width: calc(50% - 8px); background: var(--paper); border-radius: 50px; box-shadow: 0 1px 4px #151b2426; transition: transform 160ms ease-out; }
+    .tabs button { color: var(--soft); border-radius: 50px; }
+    .tabs button[aria-selected="true"] { color: var(--blue); }
+    .tabs button[aria-selected="true"]::after { content: ""; position: absolute; bottom: 5px; width: 18px; height: 2px; background: currentColor; }
+    .platforms { gap: 24px; }
+    .platform { padding: clamp(16px, 2.5vw, 32px); }
+    #install:not(.enhanced) .platforms { margin-top: 16px; }
+    h3 { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    h3 span, .number { background: var(--wash); color: var(--ink); border-radius: 40px; }
+    h3 span { padding: 5px 10px; font-size: .8rem; }
+    #android h3 span { background: var(--mint); color: var(--android); }
+    .compat { color: var(--muted); font-size: .875rem; margin-top: 5px; }
+    .notice { margin-block: 16px 24px; background: var(--note); color: var(--brown); border-left: 3px solid var(--edge); border-radius: 4px; padding: 14px 24px 14px 14px; font-size: .875rem; position: relative; }
+    .notice::before { content: ""; position: absolute; right: 0; top: 0; border: 10px solid var(--fold); border-top-color: var(--paper); border-right-color: var(--paper); }
+    .notice li { padding-left: 23px; position: relative; margin-top: 6px; }
+    .notice li::before { content: ""; position: absolute; left: 2px; top: .45em; width: 12px; height: 7px; border: solid currentColor; border-width: 0 0 2px 2px; transform: rotate(-45deg); }
+    .steps li + li { margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--line); }
+    .steps h4 { display: flex; align-items: center; gap: 10px; }
+    .number { flex: none; display: grid; place-items: center; width: 2em; aspect-ratio: 1; color: var(--blue); font-size: 1.15rem; }
+    .steps .tip { font-size: .8125rem; color: var(--muted); }
+    .apk { margin-top: 22px; border-top: 1px solid var(--line); padding-top: 10px; color: var(--soft); }
+    summary { font-weight: 700; padding: 12px 0; color: var(--blue); }
+    footer { text-align: center; padding: 26px 0 38px; border-top: 1px solid var(--line); color: var(--soft); }
+    footer a { color: var(--blue); }
+    footer small { color: var(--muted); }
+    .action, .jump a, .play svg { transition: transform .1s, background-color .16s; }
+    .action:active, .jump a:active, .play:active svg { transform: translateY(1px); }
+    @media (hover: hover) {
+      .action:hover, .jump a:hover { background: var(--hover); }
+      .play:hover svg { background: #e6f4ff; }
+    }
+    .wings { display: none; }
+    @media (max-width: 379px) {
+      .flag { display: none; }
+    }
+    @media (max-width: 767px) {
+      .enhanced .platform { animation: appear .16s ease-out; }
+      @keyframes appear { from { opacity: 0; transform: translateY(4px); } }
+      .wings { display: block; position: absolute; width: 100%; max-width: 510px; height: auto; top: 0; left: 50%; transform: translateX(-50%); pointer-events: none; }
+      .brand { position: relative; }
+      .brand span { font-size: .68rem; }
+    }
+    @media (min-width: 768px) {
+      .hero {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) clamp(304px, 32vw, 365px);
+        align-items: center;
+        gap: clamp(20px, 3vw, 36px);
+        width: min(1060px, calc(100% - 48px));
+        margin: auto;
+        padding: 32px 0 20px;
+      }
+      .land { height: min(32vw, 470px); }
+      .flag { transform: translate(740px, 430px); }
+      .flight { display: block; position: absolute; right: 55%; bottom: calc(100% - 26px); width: min(50%, 320px); pointer-events: none; }
+      header { padding: 0 0 32px; }
+      h1 { font-size: clamp(1.18rem, 3.4vw, 2.45rem); margin: 20px 0 14px; }
+      .lead { font-size: 1rem; }
+      .jump { margin-top: 24px; gap: 14px; }
+      .jump a { min-height: 52px; font-size: 1rem; gap: 8px; }
+      figure { width: 100%; padding: 20px 24px; }
+      .screen { width: clamp(190px, 30svh, 242px); }
+      .platforms { margin-top: 32px; }
+      #install { padding: 62px 0; }
+      #install h2 { font-size: 1.9rem; }
+      .intro { text-align: center; }
+    }
+    @media (min-width: 1024px) {
+      .flag { transform: translate(770px, 430px); }
     }
 
-    main {
-      max-inline-size: 48rem;
-      margin-inline: auto;
-      padding: clamp(1rem, 4vw, 2rem);
-    }
-
-    header { padding-block: 1rem 1.5rem; }
-
-    h1, h2, h3 {
-      margin: 0;
-      line-height: 1.4;
-      text-wrap: balance;
-    }
-
-    h1 { font-size: clamp(1.75rem, 5.5vw, 2.6rem); }
-    h2 { font-size: 1.3rem; }
-    h3 { font-size: 1.05rem; }
-
-    p, ul, ol { margin-block: 0.75rem 0; }
-    ul, ol { padding-inline-start: 1.5em; }
-    li + li { margin-block-start: 0.55rem; }
-    ol > li::marker { color: var(--accent); font-weight: 700; }
-
-    a { color: var(--accent); text-underline-offset: 0.2em; }
-
-    a:focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 3px;
-    }
-
-    .button {
-      display: inline-block;
-      max-inline-size: 100%;
-      margin-block-start: 0.85rem;
-      padding: 0.7rem 1.15rem;
-      border-radius: 0.65rem;
-      background: var(--button);
-      color: var(--button-text);
-      font-weight: 700;
-      text-align: center;
-      text-decoration: none;
-    }
-
-    .button:hover { background: var(--button-hover); }
-
-    nav, section {
-      border: 1px solid var(--line);
-      border-radius: 0.9rem;
-      background: var(--surface);
-      padding: clamp(1rem, 3vw, 1.5rem);
-    }
-
-    nav ul {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      padding: 0;
-      list-style: none;
-    }
-
-    @media (min-width: 39rem) {
-      nav ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
-
-    nav li + li { margin: 0; }
-    nav a { display: block; padding-block: 0.5rem; }
-
-    section {
-      margin-block-start: 1rem;
-      scroll-margin-block-start: 1rem;
-    }
-
-    section:target > h2 { color: var(--accent); }
-
-    figure {
-      max-inline-size: 280px;
-      margin: 1rem auto;
-    }
-
-    .figure-frame {
-      position: relative;
-      aspect-ratio: 1080 / 2424;
-      overflow: hidden;
-      border: 1px solid var(--line);
-      border-radius: 0.75rem;
-      background: var(--inset);
-    }
-
-    .figure-frame-video { aspect-ratio: 1080 / 2050; }
-
-    .figure-frame img, .figure-frame video {
-      position: absolute;
-      inset: 0;
-      inline-size: 100%;
-      block-size: 100%;
-      object-fit: contain;
-    }
-
-    figcaption {
-      margin-block-start: 0.4rem;
-      color: var(--muted);
-      font-size: 0.875rem;
-      text-align: center;
-    }
-
-    #use h3 { margin-block-start: 1.25rem; }
-
-    table {
-      inline-size: 100%;
-      border-collapse: collapse;
-      table-layout: fixed;
-    }
-
-    table col:first-child { width: 44%; }
-
-    th, td {
-      border-block-end: 1px solid var(--line);
-      padding: 0.55rem;
-      text-align: start;
-      vertical-align: top;
-    }
-
-    thead { background: var(--inset); }
-    tbody th { font-weight: 600; }
-
-    .note {
-      padding: 0.75rem 0.9rem;
-      border-inline-start: 3px solid var(--accent);
-      border-radius: 0.35rem;
-      background: var(--inset);
+    @media (prefers-reduced-motion: reduce) {
+      .action:active, .play:active svg, .jump a:active { transform: none !important; }
+      *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
     }
   </style>
 </head>
 <body>
   <main>
-    <header>
-      <h1>スロー再生（試験版）の入れ方と使い方</h1>
-      <p>自分の動画を、ゆっくり・1 コマずつ見返せる Android アプリ（試験版）です。</p>
-      <a class="button" href="#install">入れ方へ</a>
-    </header>
-
-    <nav aria-labelledby="contents-title">
-      <h2 id="contents-title">目次</h2>
-      <ul>
-        <li><a href="#intro">はじめに</a></li>
-        <li><a href="#install">1. 入れる</a></li>
-        <li><a href="#use">2. 使い方</a></li>
-        <li><a href="#try">3. 試してほしいこと</a></li>
-        <li><a href="#feedback">4. 教えてほしいこと</a></li>
-        <li><a href="#logs">5. 困ったことが起きたら（ログ）</a></li>
-        <li><a href="#storage">6. 容量について</a></li>
-        <li><a href="#update">7. 新しい版にするとき</a></li>
-        <li><a href="#uninstall">8. 消すとき</a></li>
-      </ul>
-    </nav>
-
-    <section id="intro">
-      <h2>はじめに</h2>
-      <ul>
-        <li>Android 7.0 以降のスマホで使えます。iPhone 版はまだありません。</li>
-      </ul>
-    </section>
-
+    <div class="sky">
+      <svg class="land" viewBox="0 0 1440 560" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <path fill="var(--cloud)" d="M0 110h102l35-26h71l56 48h47l33 26H0Zm1440-65h-96l-36 26h-97l-68 58h297ZM270 200h64l30-24h67l51 40H270Z"/>
+        <path fill="var(--far)" d="m0 365 186-108 53 34L429 153l286 225 187-123 89 62 164-145 157 119 128-59v328H0Z"/>
+        <path fill="var(--ridge)" d="m429 153-53 142-137-4zm726 19-30 169-134-24zM186 257l-23 98L0 365Z"/>
+        <path fill="var(--cloud)" d="m429 153-86 63 43-7 16 18 27-17 61-9zm726 19-61 54 36-8 19 11 21-16 43 3Z"/>
+        <path fill="var(--near)" d="m0 362 182-25 100 10 111-51 324 97 212-83 139 35 165-68 207 100v183H0Z"/>
+        <path fill="var(--grass)" d="M0 349Q213 349 560 454L936 407Q1340 342 1440 362V560H0Z"/>
+        <path fill="var(--light)" d="M0 418Q319 329 719 462Q1152 513 1440 400v160H0Z"/>
+        <path fill="var(--green)" d="M0 500Q349 492 696 453T1440 434v126H0Z"/>
+        <path fill="var(--ground)" d="M0 454Q232 420 530 505T1440 486V560H0Z"/>
+        <g class="flag" transform="translate(1052 417)">
+          <ellipse rx="76" ry="9" fill="var(--light)"/><ellipse rx="12" ry="3" fill="#275144"/>
+          <path d="M0 0v-107" stroke="var(--pole)" stroke-width="3"/>
+          <path fill="#e95138" d="M1-107 66-90 1-74Z"/>
+        </g>
+      </svg>
+      <div class="hero">
+        <header>
+          <svg class="flight" viewBox="0 0 520 200" aria-hidden="true">
+            <path d="M8 185Q126 14 430 52" stroke="var(--flight)" fill="none" stroke-width="2.5" stroke-dasharray="5 9"/>
+            <g transform="translate(340 14) rotate(-6)" stroke-linejoin="round">
+              <path fill="#69bdeb" d="m0 66 71-16 47-50-10 66-50-5Z"/>
+              <path fill="#fff" d="M33 8 109 66 59 52ZM104 57l34-28 28 25-34-6-23 18Z"/>
+              <path fill="#2390bf" d="m59 52 50 14-31 17Z"/>
+              <path fill="#c0e9ff" d="m109 66 29-37-10 47Z"/>
+            </g>
+          </svg>
+          <svg class="wings" viewBox="0 0 390 96" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <path fill="var(--cloud)" d="M0 32h33l22 17h15l12 10H0Zm390 28h-23l-14 12h-27l-13 11h77Z"/>
+            <path d="M306 70q6-22 28-32" stroke="var(--flight)" fill="none" stroke-dasharray="3 4"/>
+            <g transform="translate(325 19) scale(.32)">
+              <path fill="#69bdeb" d="m0 66 71-16 47-50-10 66-50-5Z"/>
+              <path fill="#fff" d="M33 8 109 66 59 52ZM104 57l34-28 28 25-34-6-23 18Z"/>
+              <path fill="#2390bf" d="m59 52 50 14-31 17Z"/>
+              <path fill="#99dafb" d="m109 66 29-37-10 47Z"/>
+            </g>
+          </svg>
+          <div class="brand"><img src="images/icon-192.png" width="52" height="52" alt=""><div>てもプレ<span>iPhone・Android　テスト版・無料</span></div></div>
+          <h1>自分の動画を、<br>ゆっくり・<em>1 コマずつ</em>見返す。</h1>
+          <p class="lead">音ゲーの手元や、ゴルフ・スポーツのフォーム確認に。<br>スマホの動画を引き伸ばさず、なぞるだけで見たい瞬間へピタッと合わせられる動画プレーヤー「てもプレ」です。</p>
+          <nav class="jump" aria-label="スマホ別の入れ方">
+            <a href="#ios" data-umami-event="iPhoneの入れ方へ">iPhone の入れ方へ<svg width="15" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M8 1v13M2 8l6 6 6-6"/></svg></a>
+            <a href="#android" data-umami-event="Androidの入れ方へ">Android の入れ方へ<svg width="15" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M8 1v13M2 8l6 6 6-6"/></svg></a>
+          </nav>
+        </header>
+        <figure aria-labelledby="demo">
+          <h2 id="demo">30 秒でわかる「てもプレ」</h2>
+          <p class="sound" role="status">30 秒・音が出ます</p>
+          <noscript><p>動画の再生ボタンを押してください。</p></noscript>
+          <div class="screen">
+            <video controls playsinline preload="none" poster="media/slow-player-intro.jpg" width="1080" height="2050" aria-label="てもプレの紹介動画">
+              <source src="media/slow-player-intro.mp4" type="video/mp4">
+            </video>
+            <button type="button" class="play" hidden aria-label="紹介動画を再生（30 秒・音が出ます）" data-umami-event="紹介動画再生">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 2.5Q4 .5 6 1.6L22 11q1.6 1 0 2L6 22.4Q4 23.5 4 21.5Z"/></svg>
+            </button>
+          </div>
+          <figcaption>手元の動画をゆっくり再生したり、1 コマずつ前後に動かしている様子です。<span>※音ゲーの動画で撮った見本ですが、ゴルフやスポーツのフォーム見返しにも同じように使えます。</span></figcaption>
+        </figure>
+      </div>
+    </div>
     <section id="install">
-      <h2>1. 入れる</h2>
-      <ol>
-        <li>
-          Google グループ「てもプレ テスター」に参加します。スマホの Play ストアで使っている Google アカウントで参加してください。メールの受け取りは「なし」で大丈夫です。<br>
-          <a class="button" href="https://groups.google.com/g/temople-testers" data-umami-event="グループ参加">① グループに参加</a>
-        </li>
-        <li>
-          グループに参加したら、下のボタンを開いて「テスターになる」を押します。<br>
-          <a class="button" href="https://play.google.com/apps/testing/com.temople.app" data-umami-event="テスト参加">② テストに参加</a>
-          <p>テスターになったら、<a href="https://play.google.com/store/apps/details?id=com.temople.app">Play ストアの「てもプレ」のページ</a>を開き、「インストール」を押します。</p>
-        </li>
-      </ol>
-      <p class="note">以前にアプリのファイル（APK）から入れた方は、旧版と Play ストアのテスト版が別のアプリとして並びます。古い方は消しても大丈夫です。設定と最近再生は引き継がれません。</p>
-      <p>分からなければ、このページを教えてくれた人に聞いてください。</p>
-      <figure>
-        <div class="figure-frame figure-frame-video">
-          <video controls playsinline preload="none" poster="media/slow-player-intro.jpg" width="1080" height="2050">
-            <source src="media/slow-player-intro.mp4" type="video/mp4">
-          </video>
+      <h2>アプリの入れ方</h2>
+      <p class="intro">まだテスト版のため、通常のアプリのようにストアで検索しても出てきません。お使いのスマホに合わせて、下の順番で進めてください。</p>
+      <div class="tabs" role="tablist" aria-label="スマホの種類">
+        <button type="button" role="tab" id="tab-ios" aria-controls="ios" data-umami-event="iPhone手順">iPhone で入れる</button>
+        <button type="button" role="tab" id="tab-android" aria-controls="android" data-umami-event="Android手順">Android で入れる</button>
+      </div>
+      <div class="platforms">
+        <div class="platform" role="group" id="ios" aria-labelledby="ios-heading">
+          <h3 id="ios-heading">iPhone <span>TestFlight</span></h3>
+          <p class="compat">対応：iOS 26.0 以降の iPhone</p>
+          <div class="notice"><strong>入れる前のメモ</strong>
+            <ul role="list">
+              <li>先に Apple 公式の<strong>「TestFlight」アプリ</strong>を入れる必要があります。</li>
+              <li>テスト版のため<strong>参加人数に上限があります</strong>（上限に達しているときは入れられません）。</li>
+              <li>LINE などのアプリ内画面でうまく開かないときは、URL を <strong>Safari</strong> で開き直してください。</li>
+            </ul>
+          </div>
+          <ol class="steps" role="list">
+            <li>
+              <h4><span class="number" aria-hidden="true">1</span>Apple 公式の「TestFlight」アプリを入れる</h4>
+              <p>まだ入っていない場合は、先に App Store から「TestFlight」を入れてください。</p>
+              <a class="action" href="https://apps.apple.com/jp/app/testflight/id899247664" data-umami-event="TestFlightアプリ"><span>① TestFlight を入れる<small>（App Store）</small></span><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 14 13 3M3 3h10v10"/></svg></a>
+            </li>
+            <li>
+              <h4><span class="number" aria-hidden="true">2</span>公開リンクから「てもプレ」を入れる</h4>
+              <p>iPhone で下のボタンを開き、「同意する」→「インストール」を押します。</p>
+              <a class="action" href="https://testflight.apple.com/join/RsDAm6N4" data-umami-event="TestFlight参加"><span>② てもプレを入れる<small>（TestFlight）</small></span><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 14 13 3M3 3h10v10"/></svg></a>
+              <p class="tip">※参加人数に上限があります。LINE などで開けないときは Safari でお試しください。</p>
+            </li>
+          </ol>
         </div>
-        <figcaption>どんなアプリか（30 秒・音が出ます）</figcaption>
-      </figure>
-    </section>
-
-    <section id="use">
-      <h2>2. 使い方</h2>
-      <figure>
-        <div class="figure-frame"><img src="images/home.png" alt="" width="1080" height="2424" onerror="this.hidden = true"></div>
-        <figcaption>最初の画面</figcaption>
-      </figure>
-      <p>「動画を選ぶ」を押して、見たい動画を選びます。</p>
-      <figure>
-        <div class="figure-frame"><img src="images/picker.png" alt="" width="720" height="1616" onerror="this.hidden = true"></div>
-        <figcaption>見たい動画を選んで『完了』を押す</figcaption>
-      </figure>
-      <h3 id="controls-title">画面の操作</h3>
-      <figure>
-        <div class="figure-frame"><img src="images/player.png" alt="" width="720" height="1616" onerror="this.hidden = true"></div>
-        <figcaption>再生画面</figcaption>
-      </figure>
-      <table aria-labelledby="controls-title">
-        <colgroup><col><col></colgroup>
-        <thead>
-          <tr><th scope="col">操作</th><th scope="col">動き</th></tr>
-        </thead>
-        <tbody>
-          <tr><th scope="row">横にスワイプ（画面の上の方から）</th><td>大きく動く（画面の幅で 20 秒）</td></tr>
-          <tr><th scope="row">横にスワイプ（真ん中から）</th><td>普通に動く（画面の幅で 4 秒）</td></tr>
-          <tr><th scope="row">横にスワイプ（下の方から）</th><td>1 コマずつ動く</td></tr>
-          <tr><th scope="row">縦にスワイプ</th><td>上で速く、下でゆっくり（0.1〜2 倍）。1 倍から上の速度表示を押すたびに 0.5 → 0.25 → 0.1 → 1 倍と切り替わる</td></tr>
-          <tr><th scope="row">「前のコマ」「次のコマ」</th><td>1 コマずつ。押し続けると連続で進む</td></tr>
-          <tr><th scope="row">「A点」「B点」→「ループ」</th><td>A と B の間を繰り返す</td></tr>
-          <tr><th scope="row">左右反転</th><td>映像を反転して表示する（鏡のように見たいとき）</td></tr>
-          <tr><th scope="row">上下反転</th><td>映像を反転して表示する（鏡のように見たいとき）</td></tr>
-          <tr><th scope="row">映像をタップ</th><td>ボタンを隠す・出す</td></tr>
-        </tbody>
-      </table>
-      <p>再生中に横スワイプして指を離すと、そのまま再生に戻ります。</p>
-      <p>動画を開いた直後は「準備中」と出ます。その間は 1 コマずつの操作が使えません（数秒で終わります）。</p>
-    </section>
-
-    <section id="try">
-      <h2>3. 試してほしいこと</h2>
-      <p>自分で撮った動画（いつも見返している動画）で、普段どおり使ってみてください。</p>
-      <p>特に見てほしいところ</p>
-      <ol>
-        <li>再生中に横スワイプして指を離したあと、すぐ再生に戻るか（引っかかる・止まる感じがないか）</li>
-        <li>音が映像に遅れて戻ってこないか</li>
-        <li>1 コマずつ動かしたとき、飛んだり戻ったりしないか</li>
-        <li>長い動画（10 分以上）、60fps の動画、HDR で撮った動画でも同じように動くか</li>
-        <li>落ちる・固まる・真っ黒になることがないか</li>
-      </ol>
-    </section>
-
-    <section id="feedback">
-      <h2>4. 教えてほしいこと</h2>
-      <ul>
-        <li>気になったこと（いつ・どの動画で・何をしたら・どうなったか）や、よかった点があれば、このページを教えてくれた人に LINE などで教えてください。</li>
-        <li>スマホの機種や動画の形式は、ログで自動的に届くので送らなくて大丈夫です。</li>
-      </ul>
-    </section>
-
-    <section id="logs">
-      <h2>5. 困ったことが起きたら（ログ）</h2>
-      <p>アプリの中の記録（ログ）は、<strong>自動で開発者に届きます</strong>（動画を閉じたとき・別の動画を選んだとき・アプリを閉じたときに送られます。最初に開いたときに説明が出ます）。動画そのもの・動画のファイル名・保存場所は送られません。</p>
-      <p>このページは、何人が見に来たか、どこから来たか、グループ参加とテスト参加のボタンがそれぞれ何回押されたかを調べるために Umami を使っています。Cookie は使わず、名前やメールアドレスなど個人が分かる情報は集めません。アプリのログとは別です。</p>
-      <ul>
-        <li>
-          不具合が起きて、すぐ送りたいとき: 映像をタップしてボタンを出し、一番下の「デバッグ」→「ログを送る」。動画を選ぶ前の画面にもあります。
-          <figure>
-            <div class="figure-frame"><img src="images/debug.png" alt="" width="720" height="1616" onerror="this.hidden = true"></div>
-            <figcaption>デバッグボタン</figcaption>
-          </figure>
-        </li>
-        <li>自動で送ってほしくないとき: 「デバッグ」の中の「ログを自動で送る」をオフにします。</li>
-        <li>最初の画面のニックネームを入れておくと、誰のログか分かって助かります（入れなくても使えます）。</li>
-        <li>動きがおかしいときは、スマホの「画面録画」で撮った映像を、このページを教えてくれた人に送ってもらえると、とても助かります。</li>
-        <li>2026-11-23 の版から再生のしくみが新しくなりました。再生がおかしい（止まる・音がずれる・黒くなる）ときは、「デバッグ」の中の「再生方式」で「EXO」（前のしくみ）を選び、動画を選び直すと前と同じ動きに戻せます。そのときは、何が起きたかも教えてください。</li>
-      </ul>
-    </section>
-
-    <section id="storage">
-      <h2>6. 容量について</h2>
-      <ul>
-        <li>アプリ本体は約 24MB（入れたあとの大きさ。Pixel 10a の「アプリ情報」で 24.14MB）。</li>
-        <li>動画を開くと、なめらかに動かすための作業用ファイルを作ることがあります（3 分の動画で約 400MB、合計で最大 2GB）。</li>
-        <li>消したいときは、「デバッグ」の中の「変換版を全削除」を押すか、スマホの設定 → アプリ → スロー再生 → ストレージ →「ストレージを消去」。</li>
-      </ul>
-    </section>
-
-    <section id="update">
-      <h2>7. 新しい版にするとき</h2>
-      <p>Play ストアで自動で更新されます。</p>
-      <ul>
-        <li>2026-11-24 の版で変わったこと: 止めてすぐ再生を押したときに、まれに再生のしくみが切り替わっていた不具合を直しました。再生を始めたときや、速さを 1 倍から 0.5 倍に変えたとき、止めた音から再開したときの音の途切れも減らしています。アプリの最初の画面とデバッグに「ライセンス」を足し、使っている部品のライセンスを見られるようにしました。</li>
-        <li>2026-11-23 の版で変わったこと: 再生のしくみを自作のものに替えました。再生中にスワイプして指を離したあと、前より早く再生に戻ります。A-B ループのつなぎ目や、速さを変えたときの切り替えもなめらかになりました。HDR で撮った動画や 240fps の動画は、今までどおりのしくみで再生します。</li>
-      </ul>
-    </section>
-
-    <section id="uninstall">
-      <h2>8. 消すとき</h2>
-      <p>Play ストアで「てもプレ」のページを開き、「アンインストール」を押します。作業用ファイルも一緒に消えます。</p>
+        <div class="platform" role="group" id="android" aria-labelledby="android-heading">
+          <h3 id="android-heading">Android <span>Google Play</span></h3>
+          <p class="compat">対応：Android 7.0 以降</p>
+          <div class="notice"><strong>入れる前のメモ</strong>
+            <ul role="list">
+              <li><strong>すぐには入れられないことがあります。</strong>①のグループ参加から、②のページが開けるようになるまで<strong>数分〜数時間かかる</strong>ことがあります。開けないときは少し時間を置いてもう一度試してください。</li>
+              <li>Google Play で「てもプレ」と<strong>検索しても出てきません</strong>。必ず下のボタンから開いてください。</li>
+              <li>LINE などのアプリの中で開けない・ログインできないときは <strong>Chrome</strong> で開き直してください。</li>
+            </ul>
+          </div>
+          <ol class="steps" role="list">
+            <li>
+              <h4><span class="number" aria-hidden="true">1</span>Google グループ「てもプレ テスター」に参加する</h4>
+              <p>スマホの Play ストアで使っている Google アカウントで参加してください。メールの受け取り設定は「なし」で大丈夫です。</p>
+              <a class="action" href="https://groups.google.com/g/temople-testers" target="_blank" rel="noopener" data-umami-event="グループ参加"><span>① グループに参加</span><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 14 13 3M3 3h10v10"/></svg></a>
+            </li>
+            <li>
+              <h4><span class="number" aria-hidden="true">2</span>（反映後）テストに参加する</h4>
+              <p>下のボタンを開いて<strong>「テスターになる」</strong>を押します。</p>
+              <a class="action" href="https://play.google.com/apps/testing/com.temople.app" target="_blank" rel="noopener" data-umami-event="テスト参加"><span>② テスターになる</span><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 14 13 3M3 3h10v10"/></svg></a>
+              <p class="tip">※①の直後に「見つかりません」などと出た場合は、数分〜数時間待ってから開き直してください。</p>
+            </li>
+            <li>
+              <h4><span class="number" aria-hidden="true">3</span>Google Play からインストールする</h4>
+              <p>テスターになったら、下のボタンから Play ストアの「てもプレ」を開き、<strong>「インストール」</strong>を押します。</p>
+              <a class="action" href="https://play.google.com/store/apps/details?id=com.temople.app" data-umami-event="Playストア"><span>③ Play ストアで入れる</span><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 14 13 3M3 3h10v10"/></svg></a>
+            </li>
+          </ol>
+          <details class="apk"><summary data-umami-event="旧APK版の案内">以前、アプリのファイル（APK）から入れた方へ</summary><p>旧版と Google Play のテスト版は別のアプリとして 2 つ並びます。古い方は消しても大丈夫です（設定や最近の履歴は引き継がれません）。</p></details>
+        </div>
+      </div>
     </section>
   </main>
+  <footer>
+    <p>うまく入れられないときは、このページを教えてくれた人に聞いてください。</p>
+    <a href="privacy.html" data-umami-event="プライバシーポリシー">プライバシーポリシー</a>
+    <small>このページは、何人が見に来たかとボタンの押下数を Cookie を使わず匿名で数えています（Umami）。</small>
+  </footer>
+  <script>
+    (() => {
+      const video = document.querySelector('video');
+      const play = document.querySelector('.play');
+      const sound = document.querySelector('.sound');
+      const label = sound.textContent;
+      video.controls = false;
+      play.hidden = false;
+      play.addEventListener('click', async event => {
+        const keyboard = event.detail === 0;
+        play.disabled = true;
+        sound.textContent = '読み込み中…';
+        try {
+          await video.play();
+          if (keyboard) video.focus({ preventScroll: true });
+        } catch {
+          play.disabled = false;
+          sound.textContent = label;
+          if (keyboard) play.focus({ preventScroll: true });
+        }
+      });
+      video.addEventListener('playing', () => {
+        play.hidden = true;
+        video.controls = true;
+        sound.textContent = label;
+      }, { once: true });
+
+      const narrow = matchMedia('(max-width: 767px)');
+      const fromHash = () => ['#ios', '#android'].includes(location.hash) ? location.hash.slice(1) : '';
+      function device() {
+        const ua = navigator.userAgent;
+        if (/Android/i.test(ua)) return 'android';
+        if (/iPhone|iPod|iPad/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) return 'ios';
+        return '';
+      }
+
+      const list = document.querySelector('.tabs');
+      const tabs = [...list.querySelectorAll('button')];
+      let choice;
+      function render() {
+        const mobile = narrow.matches;
+        if (mobile && !choice) choice = device() || 'ios';
+        list.classList.toggle('android', choice === 'android');
+        for (const tab of tabs) {
+          const id = tab.getAttribute('aria-controls');
+          const selected = choice === id;
+          const panel = document.getElementById(id);
+          tab.setAttribute('aria-selected', String(selected));
+          tab.tabIndex = selected ? 0 : -1;
+          panel.hidden = mobile && !selected;
+          panel.setAttribute('role', mobile ? 'tabpanel' : 'group');
+        }
+      }
+      function select(tab) {
+        choice = tab.getAttribute('aria-controls');
+        render();
+        if (fromHash()) history.replaceState(null, '', '#' + choice);
+      }
+      for (const tab of tabs) {
+        tab.addEventListener('click', () => select(tab));
+        tab.addEventListener('keydown', event => {
+          const next = {ArrowLeft: 1 - tabs.indexOf(tab), ArrowRight: 1 - tabs.indexOf(tab), Home: 0, End: 1}[event.key];
+          if (next === undefined) return;
+          event.preventDefault();
+          select(tabs[next]);
+          tabs[next].focus({ preventScroll: true });
+        });
+      }
+      // リンクの標準動作で移動する前に、目的の手順を表示しておく。
+      for (const link of document.querySelectorAll('.jump a')) {
+        link.addEventListener('click', event => {
+          if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+          choice = link.hash.slice(1);
+          render();
+        });
+      }
+      function syncHash() {
+        const id = fromHash();
+        if (id) choice = id;
+        render();
+        if (id) document.getElementById(id).scrollIntoView();
+      }
+      addEventListener('hashchange', syncHash);
+      narrow.addEventListener('change', render);
+      document.getElementById('install').classList.add('enhanced');
+      syncHash();
+    })();
+  </script>
   <script>
     (() => {
       const storageKey = 'slow-player-guide-first-visit';
