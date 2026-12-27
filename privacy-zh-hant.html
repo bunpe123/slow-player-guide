@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TemoPle 隱私權政策</title>
+<style>
+:root{--bg:#fff;--fg:#1d2233;--muted:#5d6478;--line:#d9dceb;--accent:#1d6fd1}
+@media (prefers-color-scheme:dark){:root{--bg:#12141c;--fg:#e6e8f2;--muted:#9aa1b8;--line:#2e3345;--accent:#7fb2ff}}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.8 "PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;padding:0 16px 48px}
+main{max-width:720px;margin:0 auto}
+h1{font-size:1.4rem;margin:24px 0 4px}h2{font-size:1.1rem;margin:28px 0 6px;padding-top:6px;border-top:2px solid var(--accent)}
+.meta{color:var(--muted);font-size:.85rem}
+table{border-collapse:collapse;width:100%;font-size:.9rem}th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:700}
+a{color:var(--accent)}
+</style>
+</head>
+<body>
+<main>
+<h1>TemoPle 隱私權政策</h1>
+<p class="meta">制定日期：2026 年 12 月 6 日　／　修訂日期：2026 年 12 月 27 日　／　適用對象：iOS 版、Android 版「TemoPle」</p>
+<p class="meta" aria-label="Language"><a href="privacy.html" lang="ja">日本語</a>　<a href="privacy-en.html" lang="en">English</a>　<a href="privacy-ko.html" lang="ko">한국어</a>　<span lang="zh-Hant">繁體中文</span></p>
+
+<p>TemoPle（以下稱「本 App」）是一款用於在裝置上以慢速播放及逐格移動觀看影片的 App，由個人開發者提供。開發者僅將收到的資訊用於調查問題、改善品質及處理詢問，絕不會販售資訊、將其用於廣告，或提供給本政策所列傳送對象以外的第三方。</p>
+
+<h2>1. 影片與裝置內的處理</h2>
+<p>本 App 會讀取裝置上的影片以進行播放（在 Android 上會使用「相片和影片」等權限）。錄影時會在取得你的允許後使用相機與麥克風，並將拍攝的影片儲存在裝置上。</p>
+<p><strong>我們不會將影片或照片本身、錄製的聲音、截圖、標註圖片、影片檔案名稱或儲存位置傳送給開發者。</strong>為方便接著播放而儲存的播放位置、區段與備註也不會傳送。不過，診斷記錄會包含操作當下的播放位置與跳轉目標時間。</p>
+<p>本 App 不會自動收集姓名、電子郵件地址、電話號碼、位置資訊、聯絡人或廣告 ID，也不會顯示廣告。</p>
+<table>
+<tr><th scope="col">OS</th><th scope="col">人物去背與顯示骨架</th></tr>
+<tr><th scope="row">iOS</th><td>人物去背使用 Apple 的 Vision，於裝置內處理（顯示骨架目前僅支援 Android）。</td></tr>
+<tr><th scope="row">Android</th><td>使用 Google 的 ML Kit，於裝置內處理，不會將原始圖片或去背結果傳送給 Google。為改善功能及調查問題，ML Kit 會將機型與 App 資訊、每次安裝的識別碼、使用狀況、處理時間等傳送給 Google。顯示骨架同樣使用 ML Kit 於裝置內處理，不會將影片或推算出的關節位置傳送給 Google。在顯示骨架功能中，為取得設定與調查問題，也會透過 Firebase Remote Config 與 Firebase Installations 與 Google 通訊。</td></tr>
+</table>
+<p>進行 Android 備份或更換裝置時，部分設定與影片的資料轉移記錄（顯示名稱、長度、拍攝日期與時間、備註、我的最愛、區段、用於辨識是否為同一支影片的值等）會包含在你的 Google 帳戶備份或裝置間轉移中。開發者無法查看這些內容，你也可以在裝置設定中關閉備份。</p>
+
+<h2>2. 傳送給開發者的資訊</h2>
+<p>診斷記錄與意見會傳送至 Google 的 Firebase（Cloud Firestore）。兩者皆包含機型、OS 與 App 版本、傳送日期與時間，以及下列 2 個編號：</p>
+<ul>
+<li>Firebase Authentication 用於匿名驗證的使用者 ID（匿名 UID）</li>
+<li>本 App 在裝置上隨機產生的編號（installId）。畫面上的「診斷編號」是將此編號的<strong>前 8 個字元</strong>以每 4 個字元分隔而成。</li>
+</ul>
+<p>這些編號用於確認傳送來源、管理傳送次數，以及在你詢問時查找記錄。你無須註冊姓名或電子郵件地址。</p>
+<ul>
+<li><strong>診斷記錄</strong>包含操作類型與時間、播放速度、播放位置、影片長度、解析度、影格率、壓縮方式、色彩資訊、播放設定、可用記憶體容量與錯誤等內容。</li>
+<li><strong>意見與詢問</strong>僅在你透過「傳送意見」送出時，傳送輸入的內文、App 識別碼、語言、傳送次數及是否附上診斷記錄等資訊。若勾選「附上診斷記錄」，該份記錄也會一併傳送。由於內文會原封不動送達，請勿填寫個人資訊。</li>
+<li><strong>得知管道</strong>僅在開啟診斷記錄自動傳送的裝置上，回答僅顯示一次的選填問題「你是從哪裡知道 TemoPle 的？」時，將所選的 1 項（開發者直接介紹／朋友或熟人介紹／X／Discord、LINE 群組／介紹文章、Wiki 或影片／其他）附於之後傳送的診斷記錄中，用於改善推廣資訊。若選擇「不回答」，則不會傳送。</li>
+</ul>
+<p>App 突然結束時的<strong>當機報告</strong>包含機型、OS 與 App 版本、錯誤類型及程式停止的位置。</p>
+<table>
+<tr><th scope="col">OS</th><th scope="col">當機報告的機制與內容</th></tr>
+<tr><th scope="row">iOS</th><td>會將從 Apple 的 MetricKit 收到的結束原因與程式呼叫記錄，連同上述 2 個編號一併傳送至與診斷記錄相同的 Firestore 儲存位置（logs）。不使用 Crashlytics。</td></tr>
+<tr><th scope="row">Android</th><td>傳送至 Firebase Crashlytics。內容也包含前一支影片的解析度、影格率（fps）、壓縮方式（編解碼器）、色彩資訊、播放設定、App 建置資訊與試用期限顯示，並使用 Firebase 與 Crashlytics 核發的每次安裝識別碼。</td></tr>
+</table>
+
+<h2>3. 傳送時機與停止方式</h2>
+<table>
+<tr><th scope="col">OS</th><th scope="col">首次開啟與自動傳送的條件</th></tr>
+<tr><th scope="row">iOS</th><td>預設為開啟。在首次說明中點選「OK」之前，不會傳送診斷記錄與當機報告。之後兩者皆僅於 Wi-Fi 等非計量連線時自動傳送；開啟低數據模式時不會自動傳送。</td></tr>
+<tr><th scope="row">Android</th><td>在首次說明中選擇「傳送以協助改善」後即會開始自動傳送。若選擇「不傳送」或尚未選擇，兩者皆不會自動傳送。診斷記錄僅於 Wi-Fi 等非計量連線時自動傳送；當機報告在行動網路下也會傳送。</td></tr>
+</table>
+<p>無論在哪一種 OS 上，皆可在「設定」→「其他」→「支援」的<strong>「自動傳送記錄」</strong>中，一併切換診斷記錄與當機報告的自動傳送。切換為關閉時，會刪除裝置上等待傳送的記錄（包含手動傳送的部分），但傳送中的資料仍可能會送達。已經送達的資訊不會自動刪除。</p>
+<p>完成首次說明後，即使關閉自動傳送，只要自行操作「傳送記錄」或「傳送意見」，仍可透過包含行動網路在內的任何網路連線進行傳送。</p>
+<p>在 Android 上，除了此設定之外，App 仍可能因 Firebase 的初始化與驗證、ML Kit 的更新或使用狀況傳送等作業而與 Google 通訊。</p>
+
+<h2>4. 裝置內的儲存與刪除</h2>
+<p>無論在哪一種 OS 上，等待傳送的診斷記錄在裝置上最多儲存 250 筆、總計上限 64 MB，並於傳送完成後刪除。</p>
+<table>
+<tr><th scope="col">OS</th><th scope="col">編號的儲存位置與備份</th></tr>
+<tr><th scope="row">iOS</th><td>Firebase 的匿名驗證使用 REST API。匿名 UID 與 installId 會儲存在裝置的鑰匙圈中，即使刪除 App 仍可能保留。等待傳送的記錄（包含當機報告）不列入 iCloud 備份範圍。</td></tr>
+<tr><th scope="row">Android</th><td>匿名 UID 由 Firebase 的驗證功能儲存、installId 由本 App 儲存於裝置的 App 專用空間中；刪除 App 後，裝置內的這些編號即會清除。編號與等待傳送的診斷記錄皆不列入備份範圍。當機報告由 Crashlytics 另行管理，關閉自動傳送時會要求捨棄尚未傳送的報告。</td></tr>
+</table>
+
+<h2>5. 傳送對象與已傳送資訊的刪除</h2>
+<p>傳送至 Firebase 的通訊皆經過加密，並限制存取權限，僅供開發者讀取收到的資訊。資訊可能會在位於美國等地的 Google 伺服器上處理與保管（<a href="https://policies.google.com/privacy">Google 隱私權政策</a>、<a href="https://firebase.google.com/support/privacy">Firebase 隱私權與安全性</a>）。</p>
+<p>開發者會將送達 Firestore 的診斷記錄（包含 iOS 的當機報告）與意見下載至本機保管。保管期間為自收到之日起最長 1 年；在此之前，不再需要用於調查或處理的資料，開發者也會將其從 Firestore 與本機副本中刪除。Android 的當機報告在超過 Crashlytics 的保管期間後，會由 Google 開始刪除。</p>
+
+<h2>6. 關於兒童</h2>
+<p>本 App 並非針對兒童所設計。</p>
+
+<h2>7. 變更</h2>
+<p>修訂本政策時，我們會在此頁面公告，並於上方加上修訂日期。</p>
+
+<h2>8. 聯絡方式</h2>
+<p>若有隱私權相關詢問，或希望查詢、刪除已傳送的資訊，可透過下列任一方式與我們聯絡。申請查詢或刪除時，請一併附上診斷編號。收到刪除申請後，我們會核對編號並刪除 Firestore 上相應的記錄與本機副本。</p>
+<p>診斷編號可開啟「設定」→「其他」→「支援」，在 iOS 上於「自動傳送記錄」下方查看，在 Android 上則於「診斷記錄與刪除說明」中查看。</p>
+<ul><li><a href="https://forms.gle/edRDqEkmLwH3Y5Ei9">聯絡表單</a>（Google 表單，不會收集電子郵件地址）</li><li>本 App 的「設定」→「其他」→「支援」→「傳送意見」</li></ul>
+
+<h2>9. 給台灣與香港使用者（依台灣《個人資料保護法》第 8 條之告知事項）</h2>
+<p><strong>蒐集者：</strong>居住於日本的 TemoPle 個人開發者。開發者名稱記載於 Google Play 的 App 頁面。</p>
+<p><strong>蒐集之目的：</strong>調查與修正問題、改善品質，以及處理意見與詢問。</p>
+<p><strong>個人資料之類別：</strong>上述「2.」所記載的診斷記錄、當機報告、意見與 2 個編號。</p>
+<p><strong>利用之期間：</strong>自收到之日起最長 1 年。已達成目的及收到刪除申請的資料，會在此之前刪除。Android 的當機報告依 Crashlytics 的保管期間（90 日）辦理。</p>
+<p><strong>利用之地區：</strong>開發者所在的日本，以及 Google 伺服器所在的國家（美國等）。</p>
+<p><strong>利用之對象：</strong>開發者，以及受開發者委託進行保管與處理的 Google LLC。</p>
+<p><strong>利用之方式：</strong>透過加密通訊接收，以電子檔案保管，並用於問題調查、統計與改善。</p>
+<p><strong>你得行使之權利：</strong>依《個人資料保護法》第 3 條，你可查詢或請求閱覽、請求製給複製本、請求補充或更正、請求停止蒐集、處理或利用，或請求刪除。查詢、閱覽與製給複製本的申請將於 15 日內回覆；補充或更正、停止蒐集、處理或利用，以及刪除的申請將於 30 日內回覆。</p>
+<p><strong>不提供個人資料之影響：</strong>你可以自由選擇是否傳送。即使不傳送，仍可使用本 App 的所有功能。不過，你的裝置上若發生問題，可能會較難進行調查。只要在設定中關閉自動傳送，即可隨時停止。</p>
+<p><strong>個人資料保護窗口：</strong>TemoPle 個人資料保護窗口。聯絡方式為上述「8.」的聯絡表單，或 Google Play 的 App 頁面上記載的開發者電子郵件地址。</p>
+<p><strong>未成年人：</strong>未滿 18 歲者，請先取得法定代理人的同意，再選擇傳送。</p>
+</main>
+</body>
+</html>
