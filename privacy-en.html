@@ -30,7 +30,7 @@ a{color:var(--accent)}
 <p>The App does not automatically collect your name, email address, phone number, location data, contacts, or advertising ID. The App does not display advertisements.</p>
 <table>
 <tr><th scope="col">OS</th><th scope="col">Person cutout and skeleton display</th></tr>
-<tr><th scope="row">iOS</th><td>Person cutout is processed on your device using Apple's Vision framework (skeleton display is currently available on Android only).</td></tr>
+<tr><th scope="row">iOS</th><td>Person cutout and skeleton display are processed on your device using Apple's Vision framework and detection data included in the app. Videos and estimated joint positions are not sent to the developer or Apple.</td></tr>
 <tr><th scope="row">Android</th><td>Processed on your device using Google's ML Kit. Original images and cutout results are not sent to Google. To improve features and investigate issues, ML Kit sends information such as your device model, app information, a per-installation identifier, usage data, and processing times to Google. Skeleton display is also processed on your device using ML Kit. Videos and estimated joint positions are not sent to Google. For skeleton display, the App also communicates with Google using Firebase Remote Config and Firebase Installations to fetch configuration and investigate issues.</td></tr>
 </table>
 <p>During Android backup or device transfer, some settings and records used to carry over video information (such as display name, duration, recording date and time, comments, favourites, sections, and values used to identify matching videos) are included in your Google Account backup or device-to-device transfer. The developer cannot view this data. You can turn off backup in your device settings.</p>

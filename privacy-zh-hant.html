@@ -30,7 +30,7 @@ a{color:var(--accent)}
 <p>本 App 不會自動收集姓名、電子郵件地址、電話號碼、位置資訊、聯絡人或廣告 ID，也不會顯示廣告。</p>
 <table>
 <tr><th scope="col">OS</th><th scope="col">人物去背與顯示骨架</th></tr>
-<tr><th scope="row">iOS</th><td>人物去背使用 Apple 的 Vision，於裝置內處理（顯示骨架目前僅支援 Android）。</td></tr>
+<tr><th scope="row">iOS</th><td>人物去背與顯示骨架使用 Apple 的 Vision 及 App 內建的偵測用資料，於裝置內處理。影片與推估的關節位置不會傳送給開發者或 Apple。</td></tr>
 <tr><th scope="row">Android</th><td>使用 Google 的 ML Kit，於裝置內處理，不會將原始圖片或去背結果傳送給 Google。為改善功能及調查問題，ML Kit 會將機型與 App 資訊、每次安裝的識別碼、使用狀況、處理時間等傳送給 Google。顯示骨架同樣使用 ML Kit 於裝置內處理，不會將影片或推算出的關節位置傳送給 Google。在顯示骨架功能中，為取得設定與調查問題，也會透過 Firebase Remote Config 與 Firebase Installations 與 Google 通訊。</td></tr>
 </table>
 <p>進行 Android 備份或更換裝置時，部分設定與影片的資料轉移記錄（顯示名稱、長度、拍攝日期與時間、備註、我的最愛、區段、用於辨識是否為同一支影片的值等）會包含在你的 Google 帳戶備份或裝置間轉移中。開發者無法查看這些內容，你也可以在裝置設定中關閉備份。</p>
