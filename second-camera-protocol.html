@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>てもプレ「2台目カメラ」通信の仕様（v2）</title>
+<style>
+:root{--bg:#fff;--fg:#1d2233;--muted:#5d6478;--line:#d9dceb;--accent:#1d6fd1}
+@media (prefers-color-scheme:dark){:root{--bg:#12141c;--fg:#e6e8f2;--muted:#9aa1b8;--line:#2e3345;--accent:#7fb2ff}}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.8 "Hiragino Sans","Yu Gothic",system-ui,sans-serif;padding:0 16px 48px}
+main{max-width:860px;margin:0 auto}
+h1{font-size:1.4rem;margin:24px 0 4px}h2{font-size:1.1rem;margin:28px 0 6px;padding-top:6px;border-top:2px solid var(--accent)}
+.meta{color:var(--muted);font-size:.85rem}
+table{border-collapse:collapse;width:100%;font-size:.9rem}th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:700}
+a{color:var(--accent)}
+pre{overflow:auto;border:1px solid var(--line);border-radius:8px;padding:12px;font:13px/1.6 ui-monospace,Menlo,monospace}code{font:.9em ui-monospace,Menlo,monospace;overflow-wrap:anywhere}pre code{font:inherit;overflow-wrap:normal}h3{font-size:1rem;margin:22px 0 4px}.t{overflow-x:auto}</style>
+</head>
+<body>
+<main>
+<h1>てもプレ「2台目カメラ」通信の仕様（v2）</h1>
+<p class="meta">公開 2026年12月28日　／　対象: iOS 版・Android 版「てもプレ」</p>
+<p class="meta" aria-label="Language"><span lang="ja">日本語</span>　<a href="second-camera-protocol-en.html" lang="en">English</a></p>
+<p>同じ Wi-Fi またはテザリング内の 2 台で使う。親機（1）が子機（2）を探し、TCP 接続と時刻合わせを開始する。子機は待ち受けを選んだ間だけ広告し、同時に 1 台の親機を扱う。ここで定める範囲は発見、許可、再接続、時刻合わせ、録画指示と録画時刻の受け渡し、子機の動画の転送（4 章）まで。</p>
+<p>使う暗号は、公開された標準の物だけ：ECDH P-256（NIST SP 800-56A・FIPS 186）、SHA-256（FIPS 180-4）、HMAC・HKDF-SHA256（RFC 2104・RFC 5869）、AES-256-GCM（NIST SP 800-38D）、AES-256-CTR（NIST SP 800-38A）。自作の暗号アルゴリズムは使わない。</p>
+<p>この文書は、2 台がつながる手順を誰でも確かめられるように公開している。手順を変えた時は、この文書も直す。</p>
+<h2>1. 発見</h2>
+<p>子機は空き TCP ポートを OS に割り当ててもらい、mDNS / DNS-SD のローカルドメインで <strong><code>_temopure-cam._tcp</code></strong> を 1 件広告する。SRV のポートが制御用。インスタンス名は <code>temopure-</code> に sid の先頭 4 桁を続ける。競合で末尾が変わっても接頭辞で拾い、識別には TXT の sid 全体を使う。UDP は別途広告しない。</p>
+<div class="t"><table><tr><th scope="col">TXT キー</th><th scope="col">値（UTF-8 文字列）</th></tr><tr><td>v</td><td><code>2</code> のみ。v1 を候補に含めない</td></tr><tr><td>sid</td><td>子機モード開始時に生成した乱数 4 バイトを小文字 16 進 8 桁にしたもの。再広告・再接続で維持</td></tr><tr><td>m</td><td>空でない機種表示名。UTF-8 で 24 バイト以内に収める</td></tr><tr><td>os</td><td>Android は <code>android</code>。iOS では <code>ios</code> を用いる。相手の選別には使わない</td></tr><tr><td>busy</td><td>新規受付中は <code>0</code>、許可済み・再接続待ちは <code>1</code></td></tr><tr><td>t</td><td>子機モードを始めた時刻（UNIX 秒）。無ければ 0 とみなす</td></tr></table></div>
+<p>親機は <code>temopure-</code> で始まる候補を最大 64 件保持し、消失時に除く。v、sid、ポート（1〜65535）、LAN アドレスを検証し、同じ sid は一覧でまとめる。同じアドレスの候補は、t が一番新しい 1 件だけを出す（待つのをやめた子機の広告は、OS の控えに数分残るため）。候補が 1 件も無い間は、3 秒ごとに探索を始め直す（返事は一斉送信の 1 通だけで取りこぼしやすく、Android は 3 回聞いた後は 20 秒おきにしか聞き直さない）。表示は「m · sid の先頭 4 桁」。busy が <code>1</code> のとき新規選択を禁止する。確認中はまだ busy が <code>0</code> でも別の親機を並行処理しない。</p>
+<p>双方で相手 IP を次の範囲に限定する。IPv4 を優先し、IPv6 リンクローカルではインターフェース情報を保持する。</p>
+<ul><li>IPv4 は <code>10.0.0.0/8</code>、<code>172.16.0.0/12</code>、<code>192.168.0.0/16</code>、<code>169.254.0.0/16</code></li><li>IPv6 は <code>fc00::/7</code>、<code>fe80::/10</code></li></ul>
+<h2>2. TCP 制御</h2>
+<h3>共通の規則</h3>
+<p>各メッセージは UTF-8 の JSON オブジェクト 1 個、本文 1〜16,384 <strong>バイト</strong>。共通欄は整数 <code>v=2</code>、整数 <code>seq</code>、空でない文字列 <code>type</code>、子機の sid と等しい文字列 <code>sessionId</code>。v1 は拒否し、旧方式に戻さない。seq は TCP 接続ごと、方向ごとに 1 から始める。平文から暗号に切り替わっても、ping 等を含む毎行で 1 増やす。送信を直列化し、再接続では両方向とも 1 に戻す。</p>
+<p>鍵交換中の平文だけは LF（0x0a）で区切る。LF は本文の長さに含めない。部分受信・複数行の一括受信に対応し、暗号に切り替えるときも同じ入力バッファの未消費分を読む。本文中の改行はエスケープする。キーの順序は自由。重複キーを送らない。未知の追加欄は無視する。入れ子は配列も含め最大 32 段。整数に小数点・指数を付けない。時刻と差分は 64 ビット整数。不正な UTF-8、生の NUL、途中で切れた行、余分な JSON、上限超過、共通欄の不一致、順序違い、未知の type で切断する。</p>
+<p>JSON 内のバイト列は小文字 16 進。以下の式の <code>‖</code> はバイト列の連結。引用符の中は ASCII で終端文字なし。sid は 8 桁の ASCII、takeId・clipId は各 16 桁の ASCII として式に入れる。公開鍵や乱数等は 16 進を戻した生のバイト列を使う。Extract と Expand は RFC 5869 の HKDF-SHA256。Extract(salt, IKM) = HMAC-SHA256(salt, IKM)。Expand(PRK, info, L) は T₀ を空列、Tᵢ を HMAC-SHA256(PRK, Tᵢ₋₁ ‖ info ‖ 1 バイトの i) とし、T₁ から連結した先頭 L バイト。</p>
+<h3>初回の接続と確認番号</h3>
+<p>各端末は接続ごとに P-256（secp256r1）の一時鍵ペアを生成する。PKp は親機、PKc は子機の公開鍵で、X9.62 非圧縮形式の 65 バイト（04 ‖ X ‖ Y、座標は各 32 バイトの符号なしビッグエンディアン）。Np・Nc はそれぞれ親機・子機が暗号用乱数で独立に生成する 32 バイト。</p>
+<ol><li>親→子の平文 <code>pair_hello</code>（seq 1）に <code>controllerName</code>（機種名、UTF-8 で 1〜24 バイト）、<code>os</code>、<code>authMode="sas"</code>、<code>commit=SHA-256(PKp ‖ Np)</code> を入れる。</li><li>子→親の平文 <code>pair_key</code>（seq 1）に <code>pub=PKc</code>、<code>nonce=Nc</code> を入れる。</li><li>親→子の平文 <code>pair_reveal</code>（seq 2）に <code>pub=PKp</code>、<code>nonce=Np</code> を入れる。子機は commit を再計算し、不一致なら <code>pair_reject</code> を送って切る。</li><li>双方とも受信した公開鍵の長さ、先頭の 04、0 ≤ X,Y &lt; p と Y² ≡ X³ + aX + b (mod p) を P-256 の定数で検証する。無限遠点・圧縮点・曲線外の点を拒否する。Z は ECDH 共有点の X 座標で、先頭のゼロを残した 32 バイト。次式で各端末が同じ番号を求める。</li></ol>
+<pre><code>T      = SHA-256("temopure-cam v2" ‖ sid ‖ PKp ‖ PKc ‖ Np ‖ Nc)
+PRK    = Extract(T, Z)
+master = Expand(PRK, "master", 32)
+確認番号 = UInt32BE(Expand(PRK, "code", 4)) mod 1000000 を 6 桁にゼロ埋め</code></pre>
+<ol start="5"><li>両方に確認番号を表示する。番号は送信しない。両方が同じときだけ子機で「接続を許可」を押す。子→親の最初の暗号行 <code>pair_ok</code>（seq 2）に整数 <code>udpPort</code>（1〜65535）と <code>cameraState="ready"</code> を入れる。親機は復号と認証、欄の検証が済んだときだけ接続を確定する。続く親→子の <code>sync_begin</code> は seq 3。</li></ol>
+<h3>つなぎ直し</h3>
+<p>異常切断後の 45 秒以内で両端が同じ master を保持する間だけ使える。接続ごとに新しい Np・Nc を用意する。失敗しても期限を延長しない。</p>
+<ol><li>親→子の平文 <code>pair_hello</code>（seq 1）に <code>authMode="resume"</code>、<code>nonce=Np</code> を入れる。子機に master が無いか期限切れなら <code>pair_reject</code>。保持中は別の初回接続を受け付けない。</li><li>子→親の平文 <code>pair_resume</code>（seq 1）に <code>nonce=Nc</code>、<code>mac=HMAC-SHA256(master, "resume" ‖ sid ‖ Np ‖ Nc)</code> を入れる。親機は 32 バイトの mac を一定時間で比較し、不一致なら切断する。</li><li>親→子の暗号行 <code>resume_ok</code>（seq 2、追加欄なし）を子機が読めたら、子→親の暗号行 <code>pair_ok</code>（seq 2、初回と同じ欄）を返す。番号の再確認は不要。</li></ol>
+<h3>暗号行</h3>
+<p>初回と再接続のたびに以下を計算する。</p>
+<pre><code>K   = Extract(Np ‖ Nc, master)
+p2c = Expand(K, "p2c", 32)    親→子
+c2p = Expand(K, "c2p", 32)    子→親</code></pre>
+<ul><li>1 行は <code>長さ 4 バイト ‖ AES-256-GCM 暗号文 ‖ タグ 16 バイト</code>。平文は改行なしの JSON 本文。長さは暗号文とタグの合計を符号なしビッグエンディアンで表し、この 4 バイトをそのまま AAD にする。</li><li>nonce はゼロ 4 バイトと、方向ごとに 0 から 1 ずつ増える符号なし 64 ビットのビッグエンディアンを連結した 12 バイト。JSON の seq とは独立。nonce は送らない。使い切ったら折り返さず切断する。</li><li>長さが 17 未満または 16,400 超なら本文の確保前に切断。途中 EOF、タグ不一致、通し番号の飛びや重複でも切断する。認証前に本文を処理しない。暗号に切り替えた後は終了通知も暗号行で送り、平文に戻らない。</li></ul>
+<h3>接続後のメッセージ</h3>
+<div class="t"><table><tr><th scope="col">type</th><th scope="col">方向</th><th scope="col">共通欄に追加するキーと値</th></tr><tr><td>ping / pong</td><td>双方向</td><td>追加欄なし。ping に pong を返す</td></tr><tr><td>sync_begin</td><td>親→子</td><td><code>syncId</code> は毎回新しい乱数 4 バイトの小文字 16 進 8 桁文字列、<code>purpose</code> は文字列 <code>pre</code>（接続直後・録画開始の直後・手動）か <code>post</code>（録画停止の約 0.4 秒後）、<code>probes</code> は整数 25。測定中に次の測定は始めない（親機は 0.3 秒おきに最大 12 回待つ）</td></tr><tr><td>sync_ready</td><td>子→親</td><td>同じ <code>syncId</code>、<code>nonce</code> は乱数 8 バイトの小文字 16 進 16 桁文字列、<code>udpPort</code> は今回の UDP ポート番号（整数 1〜65535）</td></tr><tr><td>sync_done</td><td>親→子</td><td>同じ <code>syncId</code>、整数 <code>valid</code>、<code>offsetUs</code>、<code>rttMinUs</code>。失敗時は数値 3 欄をすべて 0 にする</td></tr><tr><td>record_start</td><td>親→子</td><td><code>takeId</code> は乱数 8 バイトの小文字 16 進 16 桁文字列。親機の録画が始まった（starting になった）ときに送る。子機は同じ takeId を 2 回目以降は無視する</td></tr><tr><td>record_started</td><td>子→親</td><td>同じ <code>takeId</code>、真偽 <code>ok</code>。子機が撮影準備中などで始められないときだけ <code>ok=false</code> と文字列 <code>reason</code>（64 文字まで）を送る。始まったときの <code>ok=true</code> は情報用</td></tr><tr><td>record_stop</td><td>親→子</td><td>同じ <code>takeId</code>。親機の録画が終わった（starting・recording 以外になった）ときに送る。子機は親機から始めた録画だけを止める</td></tr><tr><td>record_saved</td><td>子→親</td><td>同じ <code>takeId</code>、真偽 <code>ok</code>。保存できたら整数 <code>firstVideoPtsUs</code>・<code>lastVideoPtsUs</code>（子機の動画の最初と最後のコマの時刻。子機の時計のマイクロ秒）と文字列 <code>clockSource</code>=<code>monotonic</code>。転送できるときは文字列 <code>clipId</code>（takeId と同じ）、整数 <code>httpPort</code>・<code>sizeBytes</code>、小文字 16 進 64 桁の文字列 <code>sha256</code> と、新しい乱数 16 バイトの <code>clipSalt</code> を足す（4 章）。この 5 欄が無ければ転送しない</td></tr><tr><td>clip_ack</td><td>親→子</td><td>同じ <code>takeId</code> と <code>clipId</code>。受け取りと SHA-256・中身の検査が済んだ。子機は配信を閉じてよい</td></tr><tr><td>clip_cancel</td><td>親→子</td><td>同じ <code>takeId</code> と <code>clipId</code>。親機が受け取りをやめた。子機は配信を閉じる（次の録画の保存や明示終了でも閉じる）</td></tr><tr><td>bye</td><td>双方向</td><td>追加欄なし。応答不要、接続終了</td></tr></table></div>
+<h3>待ち時間と終了</h3>
+<ul><li>TCP 接続は 3.5 秒で打ち切る。最初の読み取り待ちは子機 5 秒、親機 6 秒。初回の接続先に到達できない場合は合計 3 回まで接続を試す。子機の許可待ちは 30 秒、親機は番号を表示してから 35 秒まで待つ。拒否、時間切れ、不正な初期交渉では平文のうちに <code>pair_reject</code>（追加欄なし）を試みて閉じる。子機は連続 3 回失敗すると 30 秒間、新たな接続を直ちに閉じる。成功で失敗数をリセットする。</li><li>許可後は busy を 1 にする。親機は 2 秒ごとに ping を送り、両側とも 8 秒間受信がなければ切る。異常切断時は busy を 1 に保つ。親機は同じ sid を再解決し、見つからなければ初回の宛先を使う。再試行は 0.5、1、2、以後 4 秒おき。45 秒で master を消し、子機は busy を 0 に戻す。</li><li>明示終了では暗号行 bye の送信を試み、受けた側も再接続せずに master を破棄する。子機モード終了時は広告と待ち受けも止める。鍵は端末のメモリ内だけに置き、使用済みの鍵配列はゼロで上書きする。鍵、乱数、確認番号、IP、機種名はログに記録しない。</li></ul>
+<h3>保護の範囲</h3>
+<p>両方の番号を見比べて許可することで通信相手を確認する。番号の違いを見逃したり、比べずに許可したりすると、第三者を相手にしてしまうおそれがある。接続後の制御内容と動画本体は 2 台だけが復号できる。制御行の改ざんは GCM、動画の改ざんは認証済みの制御行で受け取った SHA-256 と復号後の全体の照合で検知する。</p>
+<p>機種名、IP、広告、平文の鍵交換、UDP の時刻合わせ、HTTP ヘッダーは同じ LAN から見える。通信量とタイミングから録画の有無も分かる。record_saved 内のサイズとハッシュは暗号化されるが、HTTP の Content-Length や Content-Range から動画サイズは分かる。UDP の nonce は暗号行で共有した後、平文の測定パケットにも含まれる。通信の妨害、時刻測定への干渉、端末内で保存済みの動画の閲覧には対応しない。</p>
+<h2>3. UDP 時刻合わせ（平文）</h2>
+<p>親機は pair_ok 直後（再接続を含む）と手動の再同期時に sync_begin を送る。同時に 1 回のみ。子機は前の UDP ソケットを閉じて新しいポートを確保し、毎回 nonce を生成して sync_ready を返す。<strong>送信先は TCP 相手の IP と sync_ready の udpPort</strong>。pair_ok の udpPort はここで更新される。sync_ready と sync_done は進行中の syncId に一致させる。</p>
+<p>1 データグラムはちょうど 40 バイト。全欄ビッグエンディアン。時刻は各端末の単調増加時計のナノ秒で、端末間で起点が違ってよい。送受信時刻の取得には同じ時計を使う。</p>
+<div class="t"><table><tr><th scope="col">先頭バイト（0 起点）</th><th scope="col">長さ</th><th scope="col">欄</th><th scope="col">値</th></tr><tr><td>0</td><td>4</td><td>magic</td><td>ASCII <code>TPCS</code>（54 50 43 53、16 進）</td></tr><tr><td>4</td><td>1</td><td>version</td><td>2（1 は破棄）</td></tr><tr><td>5</td><td>1</td><td>kind</td><td>要求 1、応答 2</td></tr><tr><td>6</td><td>2</td><td>seq</td><td>0〜24。TCP の連番とは独立</td></tr><tr><td>8</td><td>8</td><td>nonce</td><td>sync_ready の 16 進表記を 8 バイトに復元。最上位ビットも保存</td></tr><tr><td>16</td><td>8</td><td>t1</td><td>親機の要求送信時刻。非負 Int64</td></tr><tr><td>24</td><td>8</td><td>t2</td><td>子機の要求受信直後。非負 Int64、要求では 0</td></tr><tr><td>32</td><td>8</td><td>t3</td><td>子機の応答送信直前。非負 Int64、要求では 0</td></tr></table></div>
+<ul><li>親機は seq 0 から順に 25 回、15〜25 ms のランダムな間隔で送る。応答を待たずに次の送信を進め、並行して受信する。最後の送信から 100 ms または全件有効で終了する。</li><li>子機は TCP 相手の IP から届く今回の nonce の要求だけを扱う。各 seq の初回だけ、送信元 IP・ポートへ kind を 2 にして t2、t3 を埋めて返す。seq、nonce、t1 はそのまま返す。全件対応、受信待ち 2 秒のタイムアウト、受信ループ先頭で開始から 3 秒経過、次の同期、sync_done、切断で終了する。</li><li>親機は指定相手からの応答受信直後に t4 を記録する（送信しない）。nonce、送信済み seq、記録した t1 の一致を確認し、各 seq の最初の有効応答を採る。双方で長さや欄が不正なパケットを捨てる。長すぎるパケットを 40 バイトに切り詰めて受理しない。</li></ul>
+<h2>4. 子機の動画の転送</h2>
+<p>子機は保存した動画の平文の SHA-256 とバイト数を求め、毎回新しい clipSalt を生成する。空き TCP ポートを 1 つ開き、暗号行 <code>record_saved</code> で知らせる。双方が次の鍵を導出する。</p>
+<pre><code>C       = Extract(clipSalt, master)
+clipKey = Expand(C, "clip" ‖ takeId, 32)
+authKey = Expand(C, "auth" ‖ takeId, 32)
+MAC     = HMAC-SHA256(authKey, "GET /clip/" ‖ clipId ‖ " " ‖ ASCII(開始位置の 10 進表記))</code></pre>
+<ul><li>HTTP/1.1 の本文は AES-256-CTR。先頭の 16 バイトのカウンタは全ゼロ。N バイト目からは floor(N/16) を 16 バイトのビッグエンディアンにして開始し、先頭 N mod 16 バイト分の鍵ストリームを捨てる。パディング、タグ、IV の付加はなく、本文長は変わらない。</li><li><code>GET /clip/&lt;clipId&gt; HTTP/1.1</code> に <code>Authorization: TPC &lt;MAC の小文字 16 進 64 桁&gt;</code> と <code>Connection: close</code> を付ける。先頭からは N=0、途中からは <code>Range: bytes=N-</code>。N の表記は先頭の余分なゼロなし。ヘッダーは 8,192 バイトまで。</li><li>子機は制御 TCP の相手 IP 以外に 403、GET 以外に 405、認証欄の欠落・不一致に 401（一定時間で比較）、パス違いに 404、N が大きさ以上なら 416（<code>Content-Range: bytes */&lt;size&gt;</code>）を返す。Range 無しは 200 と <code>Content-Length: &lt;size&gt;</code>、有りは 206 と <code>Content-Range: bytes N-&lt;size-1&gt;/&lt;size&gt;</code>。無操作 90 秒で配信を閉じる。</li><li>親機は本文を復号しながらファイルへ書き足す。5 秒届かなければ切れたとみなし、0.5・1・2・4 秒（以後 4 秒）おきに <code>Range</code> で、書いて SHA-256 に通した最後のバイトの次から取り直す。新しいバイトが 45 秒届かなければ諦める（大きい動画が遅い Wi-Fi で進んでいる間は諦めない）。206 は開始位置と全体の大きさが合うときだけ使い、200 が返ったら 0 から書き直す。401・403・404 はやり直さない。</li><li>受け取ったら復号した全体の SHA-256 を暗号行の値と照らし合わせ、動画として読めるかを確かめてから保存し、<code>clip_ack</code> を送る。失敗したら書きかけを消し、clip_cancel を試みる（子機には元の動画が残る）。</li></ul>
+<h2>5. 試験の値</h2>
+<p>公開の試験用の値で、アプリの本番では使わない。数はすべて 16 進（番号と位置を除く）。</p>
+<pre><code>{
+ "input": {
+  "sid": "0123abcd",
+  "dp": "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20",
+  "dc": "2122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f40",
+  "pkp": "04515c3d6eb9e396b904d3feca7f54fdcd0cc1e997bf375dca515ad0a6c3b4035f4536be3a50f318fbf9a5475902a221502bef0d57e08c53b2cc0a56f17d9f9354",
+  "pkc": "041f140146bfb1b251f84f4ddbe0d4cdcfd77afd984a9520e35794021f8312bb9eec995a08b1fa7704df3dcc0b50a9665263fb7711f95f9f8a449c5096e47c892b",
+  "np": "4142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f60",
+  "nc": "6162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f80",
+  "resumeNp": "8182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0",
+  "resumeNc": "a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0",
+  "takeId": "0123456789abcdef",
+  "clipSalt": "c1c2c3c4c5c6c7c8c9cacbcccdcecfd0",
+  "offset": 1000003,
+  "plain": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f",
+  "pairOk": "{\"v\":2,\"seq\":2,\"type\":\"pair_ok\",\"sessionId\":\"0123abcd\",\"udpPort\":15432,\"cameraState\":\"ready\"}",
+  "syncBegin": "{\"v\":2,\"seq\":3,\"type\":\"sync_begin\",\"sessionId\":\"0123abcd\",\"syncId\":\"ab1200cd\",\"purpose\":\"pre\",\"probes\":25}",
+  "syncReady": "{\"v\":2,\"seq\":3,\"type\":\"sync_ready\",\"sessionId\":\"0123abcd\",\"syncId\":\"ab1200cd\",\"nonce\":\"fe1234567890abcd\",\"udpPort\":15433}"
+ },
+ "expected": {
+  "commit": "42d5477431bc5e50f43a36d06eecf44485c9e81ee25cace8c5126b03da77d694",
+  "z": "4fe243908f378aa1c2a69538822e6ed908c3225d8692575507c649901245150a",
+  "t": "5ac56343e02158ebaa8009b6962f3bbeabf201bef4f60635ff2f92ff824533e4",
+  "prk": "b69ee83e23a5645def0d500a2368bb752c81217bca4dc79bb9373ae0f635a30e",
+  "master": "1b915265fb1ff4950b756a2bfc7449c37415dd1ec9a0cdbe06d7bd5d0cc62887",
+  "code": "263372",
+  "p2c": "d0fbfa79de691ebfc69f7a36de6d9805315928d92486fc9911fdc1e642790e86",
+  "c2p": "cf63f26098a8defa71fe96c8d16afb4855c40affc89c7b4ed6ce4fb5c3927bbc",
+  "pairOkFrame": "0000006dfd181c3a7944bf2ff9597153307f138d28a4c2c837d6ea19a9df18b171ce56f05c631683e7820c7b08fcf15368ced6ba5d37e79298847cca46995283f969cadbb16e7d159aad9fa5bf3ee47c240f79571576281444a58b13d1b6d342f76bd94d5ad48c2e98f6b37bd3e180867d",
+  "syncBeginFrame": "0000007a3831f6c3926a054a523eff0150a3d450bba32240ccc2f376c7b9f3cb1803d3f607be6098c4b992ed568a963f81ea1956e47504b64bcf32e0e55283d1f6b3d31b8fa9c0a7d2007d1787e547229f80998115cc86f7373b8112bf2f1e6315efc4508cf447f77860c539ad5eb2e941d2c72b6b2d4b67d541b56c1267",
+  "syncReadyFrame": "000000899d93ae1e1f5c4c0e7b2e49b908fd778328e7d9736a7a85f8600a561cbd1a0bbc8dfd760aeeb490d2403e7387785f69d0bed85ce7a06d68ed2ea2902580da01cf6a46c958d0add8e46d28ce2523330a85bdb9fef8069fcc3619ba4e49202bb21f3623c88e394d06661751d04c571c4142df63b1cb153109c1abf823f29251a66b818544ccc4ea5f51f3",
+  "resumeMac": "39c44ce365214c8f23a3bbb0326e0284c2dc9a5c86837e8de5939621020c9299",
+  "clipKey": "1dae01469314e055a299ce63922373637f1fa300c2df41baa5c9836a9c0469cc",
+  "authKey": "a973ca2bd15709b97a007b9b0335474e50af5e9db8f0afc51bc6a1dda3778434",
+  "authorization": "TPC 48c378916d852b1ef0afa49b066ae07d7511352563e1874d0c4b843b9704ab84",
+  "ctr0": "eab95b3bef2807a2ea3c31454485e50880f3ab3200fc118650e63998581f503e8c5de69174561e64cd3ab359627eeca821d9562a5fbe42f577cfbe1a73800aea",
+  "ctrOffset": "e188490c7ebc8db2e43fe202c64a54a34028b62b842f8867cc737229b3b1cd6d5fda7cfde856fed7776deb0ad021338881bb0625b3089e358e9cb34dc6a7fa86"
+ }
+}</code></pre>
+</main>
+</body>
+</html>
